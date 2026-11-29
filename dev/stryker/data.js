@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795356015902,
+  "lastUpdate": 1795932860879,
   "repoUrl": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions",
   "entries": {
     "Mutation score": [
@@ -203,6 +203,38 @@ window.BENCHMARK_DATA = {
           {
             "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit)",
             "value": 98.03,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "3ed106400f605aa136080a5041f834e2a87a5989",
+          "message": "test: record the last item before the early break in the DoAsync disposal test (S3267) (#796)\n\nThe loop body was a lone if/break, which S3267 reads as a filter. Recording\nthe last item seen and asserting it is 3 also proves the break happened\nwhere the test says.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T21:43:41Z",
+          "url": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/commit/3ed106400f605aa136080a5041f834e2a87a5989"
+        },
+        "date": 1795932856256,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit)",
+            "value": 100,
             "unit": "%"
           }
         ]
