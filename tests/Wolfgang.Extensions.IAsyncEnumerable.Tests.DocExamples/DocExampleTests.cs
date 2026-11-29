@@ -45,7 +45,7 @@ public sealed class DocExampleTests
     public void Example_compiles_when_code_contains_yield_uses_async_iterator_signature()
     {
         // Exercises BuildWrapperSource's "yield" branch directly — none of
-        // the 12 real XML-doc examples happen to be async iterators, so this
+        // the real XML-doc examples happen to be async iterators, so this
         // branch is otherwise unreachable through the Theory above.
         var example = new DocExample("synthetic.cs", 1, "yield return \"ok\";");
 
@@ -90,17 +90,24 @@ public sealed class DocExampleTests
 
 
     [Fact]
-    public void ExtractAll_when_examples_exist_finds_at_least_the_known_count()
+    public void ExtractAll_when_examples_exist_finds_every_example_block()
     {
-        // Floor guard: if the extractor's <example>/<code> line-matching
-        // ever breaks (e.g. a doc-comment format change it doesn't
-        // handle), this fails LOUD instead of the Theory above silently
-        // running zero cases and reporting a vacuous pass.
-        Assert.True
+        // Exact guard: if the extractor's <example>/<code> line-matching
+        // ever misses a block (e.g. <code language="csharp">, or <code> on
+        // the same line as <example>), this fails LOUD instead of the Theory
+        // above silently running fewer cases. The expected count comes from
+        // a plain substring count of <example> in the same files, so adding
+        // or removing an example needs no edit here.
+        var expected = DocExampleSource.CountExampleTags();
+
+        Assert.True(expected > 0, "Found no <example> tags in src; the source walk is broken.");
+
+        // A mismatch means the extractor skipped a block: fix the extractor or
+        // the doc comment it skipped; don't just delete this test.
+        Assert.Equal
         (
-            Examples.Count >= 12,
-            $"Expected at least 12 <example> blocks, found {Examples.Count}. " +
-            "If this is a real removal, lower the floor deliberately — don't just delete this test."
+            expected,
+            Examples.Count
         );
     }
 }
