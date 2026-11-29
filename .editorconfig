@@ -120,6 +120,7 @@ dotnet_diagnostic.MA0053.severity = suggestion   # Make class sealed
 dotnet_diagnostic.MA0056.severity = suggestion   # Do not call overridable members in constructor
 dotnet_diagnostic.MA0073.severity = suggestion   # Avoid comparison with bool constant
 dotnet_diagnostic.MA0076.severity = suggestion   # Do not use implicit culture-sensitive ToString in interpolated strings
+dotnet_diagnostic.MA0219.severity = none         # (Disabled: language attribute on XML <c>/<code>; noise on inline <c>, and <code language="..."> is skipped by Tests.DocExamples)
 
 # SonarAnalyzer Rules
 dotnet_diagnostic.S1118.severity = suggestion    # Utility classes should not have public constructors
