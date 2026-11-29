@@ -87,21 +87,63 @@ public static class DocExampleSource
     /// </summary>
     public static IReadOnlyList<DocExample> ExtractAll()
     {
-        // The main package directory is the walk-up anchor; the Legacy package
-        // sits next to it under the same src/ root.
+        var examples = new List<DocExample>();
+
+        foreach (var file in EnumerateSourceFiles())
+        {
+            examples.AddRange(ExtractFromFile(file));
+        }
+
+        return examples;
+    }
+
+
+
+    /// <summary>
+    /// Counts every <c>&lt;example&gt;</c> opening tag in the same files
+    /// <see cref="ExtractAll"/> reads, by plain substring search and
+    /// independently of the extractor's line matching, so a test can assert
+    /// that the extractor found every example block.
+    /// </summary>
+    public static int CountExampleTags()
+    {
+        const string tag = "<example>";
+        var count = 0;
+
+        foreach (var file in EnumerateSourceFiles())
+        {
+            var text = File.ReadAllText(file);
+            var index = text.IndexOf(tag, StringComparison.Ordinal);
+
+            while (index >= 0)
+            {
+                count++;
+                index = text.IndexOf(tag, index + tag.Length, StringComparison.Ordinal);
+            }
+        }
+
+        return count;
+    }
+
+
+
+    /// <summary>
+    /// Every top-level .cs file of the main package and the Legacy package.
+    /// The main package directory is the walk-up anchor; the Legacy package
+    /// sits next to it under the same src/ root.
+    /// </summary>
+    private static IEnumerable<string> EnumerateSourceFiles()
+    {
         var mainDir = FindSrcDirectory();
         var srcRoot = Path.GetDirectoryName(mainDir)!;
-        var examples = new List<DocExample>();
 
         foreach (var packageDir in new[] { mainDir, Path.Combine(srcRoot, LegacyLibraryDirectoryName) })
         {
             foreach (var file in Directory.EnumerateFiles(packageDir, "*.cs", SearchOption.TopDirectoryOnly))
             {
-                examples.AddRange(ExtractFromFile(file));
+                yield return file;
             }
         }
-
-        return examples;
     }
 
 
