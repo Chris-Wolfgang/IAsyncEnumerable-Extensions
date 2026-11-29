@@ -374,6 +374,17 @@ jobs:
           name: release-coverage
           path: CoverageReport/
 
+  # Native AOT smoke from the tagged commit: the same job the PRs run
+  aot-smoke:
+    name: AOT smoke
+    needs: validate-release
+    permissions:
+      contents: read
+    # GitHub's `$/` self-repository syntax is preferred here, but actionlint
+    # (a required check) rejects it until rhysd/actionlint#732 ships. Switch
+    # to `$/.github/workflows/aot-smoke.yaml` and drop the ignore when it does.
+    uses: ./.github/workflows/aot-smoke.yaml  # zizmor: ignore[self-repository]
+
   # Pack and validate NuGet package
   pack-and-validate:
     name: Pack & Validate NuGet
@@ -843,7 +854,7 @@ jobs:
   #   .github/workflows/release.yaml.
   publish-nuget:
     name: Publish to NuGet.org
-    needs: [pack-and-validate, verify-docs-build]
+    needs: [pack-and-validate, verify-docs-build, aot-smoke]
     if: needs.pack-and-validate.outputs.has-packages == 'true'
     runs-on: windows-latest
     timeout-minutes: 15
