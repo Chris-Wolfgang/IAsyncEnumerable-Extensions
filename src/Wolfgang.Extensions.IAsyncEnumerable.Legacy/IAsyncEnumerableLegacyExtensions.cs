@@ -95,7 +95,7 @@ public static class IAsyncEnumerableLegacyExtensions
     /// <param name="source">The IAsyncEnumerable{T} to check.</param>
     /// <param name="token">A cancellation token to cancel the operation.</param>
     /// <typeparam name="T">The type of elements in the IAsyncEnumerable{T}.</typeparam>
-    /// <returns>true if the source sequence contains any elements; otherwise, false.</returns>
+    /// <returns><see langword="true"/> if the source sequence contains any elements; otherwise, <see langword="false"/>.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="source"/> is null.</exception>
     /// <exception cref="OperationCanceledException">
     /// Thrown when <paramref name="token"/> is canceled before or during enumeration.
@@ -132,7 +132,7 @@ public static class IAsyncEnumerableLegacyExtensions
     /// <param name="predicate">A function to test each element for a condition.</param>
     /// <param name="token">A cancellation token to cancel the operation.</param>
     /// <typeparam name="T">The type of elements in the IAsyncEnumerable{T}.</typeparam>
-    /// <returns>true if any elements in the source sequence pass the test in the specified predicate; otherwise, false.</returns>
+    /// <returns><see langword="true"/> if any elements in the source sequence pass the test in the specified predicate; otherwise, <see langword="false"/>.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="source"/> or <paramref name="predicate"/> is null.</exception>
     /// <exception cref="OperationCanceledException">
     /// Thrown when <paramref name="token"/> is canceled before or during enumeration.
