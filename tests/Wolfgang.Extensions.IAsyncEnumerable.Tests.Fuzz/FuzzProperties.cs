@@ -70,6 +70,44 @@ public sealed class FuzzProperties
 
 
     /// <summary>
+    /// ChunkAsync with <c>initialCapacity</c>: for every capacity in
+    /// <c>[1, maxChunkSize]</c>, the chunks are exactly those of the overload
+    /// without it. Only the memory pattern may differ.
+    /// </summary>
+    [Fact]
+    public async Task ChunkAsync_with_initialCapacity_yields_the_same_chunks_as_without()
+    {
+        var gen = Gen.Int[-1000, 1000].List[0, 200]
+            .Select
+            (
+                Gen.Int[1, 50].SelectMany(chunkSize => Gen.Int[1, chunkSize].Select(capacity => (chunkSize, capacity))),
+                (items, sizes) => (items, sizes.chunkSize, sizes.capacity)
+            );
+
+        await gen.SampleAsync(async t =>
+        {
+            var (items, chunkSize, capacity) = t;
+
+            var expected = new List<int[]>();
+            await foreach (var chunk in ToAsyncEnumerable(items).ChunkAsync(chunkSize))
+            {
+                expected.Add([.. chunk]);
+            }
+
+            var actual = new List<int[]>();
+            await foreach (var chunk in ToAsyncEnumerable(items).ChunkAsync(chunkSize, capacity, CancellationToken.None))
+            {
+                actual.Add([.. chunk]);
+            }
+
+            return actual.Count == expected.Count
+                && actual.Zip(expected, static (a, e) => a.SequenceEqual(e)).All(static matches => matches);
+        }, iter: FuzzIterations, time: FuzzTimeSeconds);
+    }
+
+
+
+    /// <summary>
     /// DoAsync transparency: the sequence DoAsync yields is unchanged
     /// from the source, regardless of what the side-effect action does
     /// with each element (as long as it doesn't throw).
@@ -222,6 +260,44 @@ public sealed class FuzzProperties
                 .All(static matches => matches);
 
             return windows.Count == expectedCount && everyWindowIsItsSlice;
+        }, iter: FuzzIterations, time: FuzzTimeSeconds);
+    }
+
+
+
+    /// <summary>
+    /// SlidingWindowAsync with <c>initialCapacity</c>: for every capacity in
+    /// <c>[1, windowSize]</c>, the windows are exactly those of the overload
+    /// without it. Only the memory pattern may differ.
+    /// </summary>
+    [Fact]
+    public async Task SlidingWindowAsync_with_initialCapacity_yields_the_same_windows_as_without()
+    {
+        var gen = Gen.Int[-1000, 1000].List[0, 200]
+            .Select
+            (
+                Gen.Int[1, 50].SelectMany(windowSize => Gen.Int[1, windowSize].Select(capacity => (windowSize, capacity))),
+                (items, sizes) => (items, sizes.windowSize, sizes.capacity)
+            );
+
+        await gen.SampleAsync(async t =>
+        {
+            var (items, windowSize, capacity) = t;
+
+            var expected = new List<int[]>();
+            await foreach (var window in ToAsyncEnumerable(items).SlidingWindowAsync(windowSize))
+            {
+                expected.Add([.. window]);
+            }
+
+            var actual = new List<int[]>();
+            await foreach (var window in ToAsyncEnumerable(items).SlidingWindowAsync(windowSize, capacity, CancellationToken.None))
+            {
+                actual.Add([.. window]);
+            }
+
+            return actual.Count == expected.Count
+                && actual.Zip(expected, static (a, e) => a.SequenceEqual(e)).All(static matches => matches);
         }, iter: FuzzIterations, time: FuzzTimeSeconds);
     }
 

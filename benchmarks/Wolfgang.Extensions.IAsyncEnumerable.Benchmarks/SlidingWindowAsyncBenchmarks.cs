@@ -44,6 +44,20 @@ public class SlidingWindowAsyncBenchmarks
         return count;
     }
 
+    // The initialCapacity overload sized to the window, so the circular buffer never grows:
+    // the difference to the baseline is the growth it saves.
+    [Benchmark]
+    public async Task<int> SlidingWindowAsyncWithInitialCapacity()
+    {
+        var count = 0;
+        await foreach (var window in CreateSource().SlidingWindowAsync(WindowSize, WindowSize, CancellationToken.None))
+        {
+            count += window.Count;
+        }
+
+        return count;
+    }
+
     private async IAsyncEnumerable<int> CreateSource
     (
         [EnumeratorCancellation] CancellationToken cancellationToken = default

@@ -37,6 +37,14 @@ public class ChunkAsyncBenchmarks
 
 
 
+    // The initialCapacity overload sized to the chunk the source can actually fill, so the
+    // working array never grows: the difference to the baseline is the growth it saves.
+    [Benchmark]
+    public async Task<int> ChunkAsyncWithInitialCapacity()
+        => await ConsumeAsync((source, size, token) => source.ChunkAsync(size, Math.Min(size, ItemCount), token));
+
+
+
     private async Task<int> ConsumeAsync
     (
         Func<IAsyncEnumerable<int>, int, CancellationToken, IAsyncEnumerable<ICollection<int>>> chunker
