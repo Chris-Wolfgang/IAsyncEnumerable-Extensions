@@ -252,6 +252,9 @@ public static class IAsyncEnumerableExtensions
     /// elements, doubling after that, never more than <paramref name="limit"/>
     /// (the same growth <c>Enumerable.Chunk</c> uses).
     /// </summary>
+    /// <param name="currentLength">The buffer's current length.</param>
+    /// <param name="limit">The largest length the buffer may reach.</param>
+    /// <returns>The new buffer length: <paramref name="limit"/> when that is smaller than the doubled length, never less than four otherwise.</returns>
     private static int NextBufferSize(int currentLength, int limit)
     {
         return (int)Math.Min((uint)limit, Math.Max(4u, 2u * (uint)currentLength));
@@ -700,7 +703,7 @@ public static class IAsyncEnumerableExtensions
     /// <param name="token">A cancellation token to cancel the operation.</param>
     /// <typeparam name="T">The type of elements in the IAsyncEnumerable{T}.</typeparam>
     /// <returns>
-    /// true if the source sequence contains no elements; otherwise, false.
+    /// <see langword="true"/> if the source sequence contains no elements; otherwise, <see langword="false"/>.
     /// </returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="source"/> is null. Thrown at the call, before a task is
@@ -756,7 +759,7 @@ public static class IAsyncEnumerableExtensions
     /// </summary>
     /// <remarks>
     /// Unlike <see cref="IsEmptyAsync{T}"/>, this method is null-tolerant: passing a
-    /// null <paramref name="source"/> returns <c>true</c> without throwing. The
+    /// null <paramref name="source"/> returns <see langword="true"/> without throwing. The
     /// cancellation token is observed only when the source is non-null (a null source
     /// short-circuits before any token check).
     /// </remarks>
@@ -764,7 +767,7 @@ public static class IAsyncEnumerableExtensions
     /// <param name="token">A cancellation token to cancel the operation.</param>
     /// <typeparam name="T">The type of elements in the IAsyncEnumerable{T}.</typeparam>
     /// <returns>
-    /// true if the source sequence is null or contains no elements; otherwise, false.
+    /// <see langword="true"/> if the source sequence is null or contains no elements; otherwise, <see langword="false"/>.
     /// </returns>
     /// <exception cref="OperationCanceledException">
     /// Thrown when <paramref name="token"/> is canceled before or during enumeration
@@ -803,7 +806,7 @@ public static class IAsyncEnumerableExtensions
     /// <param name="source">The IAsyncEnumerable{T} to check.</param>
     /// <param name="token">A cancellation token to cancel the operation.</param>
     /// <typeparam name="T">The type of elements in the IAsyncEnumerable{T}.</typeparam>
-    /// <returns>true if the source sequence contains no elements; otherwise, false.</returns>
+    /// <returns><see langword="true"/> if the source sequence contains no elements; otherwise, <see langword="false"/>.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="source"/> is null.</exception>
     /// <exception cref="OperationCanceledException">
     /// Thrown when <paramref name="token"/> is canceled before or during enumeration.
@@ -835,7 +838,7 @@ public static class IAsyncEnumerableExtensions
     /// <param name="predicate">A function to test each element for a condition.</param>
     /// <param name="token">A cancellation token to cancel the operation.</param>
     /// <typeparam name="T">The type of elements in the IAsyncEnumerable{T}.</typeparam>
-    /// <returns>true if no elements in the source sequence pass the test in the specified predicate; otherwise, false.</returns>
+    /// <returns><see langword="true"/> if no elements in the source sequence pass the test in the specified predicate; otherwise, <see langword="false"/>.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="source"/> or <paramref name="predicate"/> is null. Thrown at
     /// the call, before a task is returned, as <c>Enumerable.Any</c> does.
