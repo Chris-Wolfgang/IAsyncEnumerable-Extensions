@@ -4,10 +4,10 @@
 
 `IAsyncEnumerableExtensions` has zero call sites that depend on
 `CultureInfo.CurrentCulture` — no `ToString()`, no string formatting, no
-string comparison, no numeric parsing. Every one of the 13 public methods
-(`ChunkAsync`, `DistinctUntilChangedAsync`, `DistinctUntilChangedByAsync`,
+string comparison, no numeric parsing. Every one of the 17 public methods
+(`ChunkAsync` × 3, `DistinctUntilChangedAsync`, `DistinctUntilChangedByAsync`,
 `DoAsync` × 2, `ForEachAsync` × 2, `IsEmptyAsync`, `IsNullOrEmptyAsync`,
-`NoneAsync` × 2, `ScanAsync`, `SlidingWindowAsync`) operates on a generic `T`
+`NoneAsync` × 2, `ScanAsync`, `SlidingWindowAsync` × 3) operates on a generic `T`
 purely structurally: enumerate the source, invoke a caller-supplied delegate
 or comparer, batch into arrays, count. None of that touches culture. The
 `DistinctUntilChanged*` methods compare with the caller's

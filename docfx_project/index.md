@@ -41,7 +41,7 @@ await foreach (var chunk in asyncStream.ChunkAsync(maxChunkSize: 100, token: can
 
 ### Current Extension Methods
 
-All 13 methods live on `IAsyncEnumerableExtensions` in the `Wolfgang.Extensions.IAsyncEnumerable` namespace.
+All 17 public methods (11 names, with overloads) live on `IAsyncEnumerableExtensions` in the `Wolfgang.Extensions.IAsyncEnumerable` namespace.
 
 #### **`ChunkAsync<T>`**
 Splits an `IAsyncEnumerable<T>` into fixed-size chunks for batch processing. The last chunk may be smaller than `maxChunkSize`.

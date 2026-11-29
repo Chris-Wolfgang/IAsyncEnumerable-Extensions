@@ -73,11 +73,12 @@ root/
 │       └── IAsyncEnumerableLegacyExtensions.cs
 ├── tests/                              # Test projects
 │   ├── Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit/
+│   ├── Wolfgang.Extensions.IAsyncEnumerable.Tests.Aot/   # Tests.Unit sources as a Native AOT xUnit v3 binary (aot-smoke.yaml)
 │   ├── Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit/
 │   ├── Wolfgang.Extensions.IAsyncEnumerable.Tests.Concurrency/
 │   ├── Wolfgang.Extensions.IAsyncEnumerable.Tests.DocExamples/
 │   ├── Wolfgang.Extensions.IAsyncEnumerable.Tests.Fuzz/
-│   └── AotSmoke/                       # Native AOT / trim smoke (aot-smoke.yaml)
+│   └── AotSmoke/                       # Legacy Native AOT / trim smoke (aot-smoke-legacy.yaml)
 ├── samples/                            # Shadow workloads (shadow.yaml)
 │   └── ShadowWorkloads/
 ├── benchmarks/                         # Performance benchmarks
