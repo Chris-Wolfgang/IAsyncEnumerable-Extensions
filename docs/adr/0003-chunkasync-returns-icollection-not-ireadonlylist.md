@@ -7,10 +7,13 @@ Accepted
 ## Context
 
 `ChunkAsync` splits a stream into fixed-size batches, yielding each chunk as
-it fills. Internally, each chunk is built as a right-sized `T[]` (the
-implementation fills a working array up to `maxChunkSize`, then copies the
-final partial chunk down to its exact length rather than paying for
-`Array.Resize`'s extra bookkeeping). Arrays satisfy both `ICollection<T>`
+it fills. Internally, each chunk is built as a right-sized `T[]`. (When this
+was decided, the implementation filled a working array up to `maxChunkSize`
+and copied the final partial chunk down to its exact length. Since #612 the
+working array starts at four elements, or `initialCapacity`, grows by
+doubling up to `maxChunkSize`, and is trimmed to the chunk's length; both
+the growth and the trim use `Array.Resize`. The decision below does not
+depend on either.) Arrays satisfy both `ICollection<T>`
 and `IReadOnlyList<T>`, so the declared return type is a documentation
 choice about what a consumer is entitled to rely on, not an implementation
 constraint.

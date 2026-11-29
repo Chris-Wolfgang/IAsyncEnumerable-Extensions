@@ -56,11 +56,12 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 ## ✨ Extension methods
 
-All thirteen extensions live on `IAsyncEnumerableExtensions` (`namespace Wolfgang.Extensions.IAsyncEnumerable`). See the [API documentation](https://Chris-Wolfgang.github.io/IAsyncEnumerable-Extensions/) for signatures, parameter details, and per-method examples.
+All seventeen public methods (eleven names, with overloads) live on `IAsyncEnumerableExtensions` (`namespace Wolfgang.Extensions.IAsyncEnumerable`). See the [API documentation](https://Chris-Wolfgang.github.io/IAsyncEnumerable-Extensions/) for signatures, parameter details, and per-method examples.
 
 | Method | Purpose |
 |---|---|
-| `ChunkAsync<T>(source, maxChunkSize, ct)` | Splits the stream into fixed-size `ICollection<T>` batches. |
+| `ChunkAsync<T>(source, maxChunkSize)`, `ChunkAsync<T>(source, maxChunkSize, ct)` | Splits the stream into fixed-size `ICollection<T>` batches. |
+| `ChunkAsync<T>(source, maxChunkSize, initialCapacity, ct?)` | Same chunks; the working array starts at `initialCapacity` elements instead of four and grows up to `maxChunkSize`. Only the memory pattern differs. |
 | `DistinctUntilChangedAsync<T>(source, comparer?, ct)` | Drops an element that equals the one immediately before it. Only adjacent repeats are removed. |
 | `DistinctUntilChangedByAsync<T, TKey>(source, keySelector, comparer?, ct)` | Same, comparing a key per element (like `DistinctBy`); yields the first element of each run. |
 | `DoAsync<T>(source, Action<T>, ct)` | Side-effect projection — runs a sync action per element; yields the originals unchanged. |
@@ -72,7 +73,8 @@ All thirteen extensions live on `IAsyncEnumerableExtensions` (`namespace Wolfgan
 | `NoneAsync<T>(source, ct)` | `true` if the stream yields zero elements (same shape as `IsEmptyAsync`, different naming). |
 | `NoneAsync<T>(source, predicate, ct)` | `true` if no element satisfies the predicate. Short-circuits on the first match. |
 | `ScanAsync<TSource, TAccumulate>(source, seed, accumulator, ct)` | Running accumulation — yields every intermediate value, like `Aggregate` emitting at each step. The seed is not yielded. |
-| `SlidingWindowAsync<T>(source, windowSize, ct)` | Overlapping windows of `windowSize` consecutive elements as `IReadOnlyList<T>`, advancing one element at a time. |
+| `SlidingWindowAsync<T>(source, windowSize)`, `SlidingWindowAsync<T>(source, windowSize, ct)` | Overlapping windows of `windowSize` consecutive elements as `IReadOnlyList<T>`, advancing one element at a time. |
+| `SlidingWindowAsync<T>(source, windowSize, initialCapacity, ct?)` | Same windows; the working buffer starts at `initialCapacity` elements instead of four and grows up to `windowSize`. Only the memory pattern differs. |
 
 ### Terminal operators (`Wolfgang.Extensions.IAsyncEnumerable.Legacy`, net462 / netstandard2.0 only)
 
