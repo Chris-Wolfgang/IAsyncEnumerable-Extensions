@@ -59,3 +59,21 @@ dotnet_diagnostic.xUnit1051.severity = suggestion
 # Tests.Aot (xunit.v3.aot) is not recognised as a test project. Scoped to that one file.
 [Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit/DeepBehaviorTests.cs]
 dotnet_diagnostic.S2245.severity = none
+
+# MA0042: use CancellationTokenSource.CancelAsync. It exists only on net8.0+, and Tests.Unit and
+# Legacy.Tests.Unit also target net462 - net7.0, where the shared sources must call Cancel().
+[*.cs]
+dotnet_diagnostic.MA0042.severity = none
+
+# MA0079 (pass a token with WithCancellation) and CA1822 (member can be static) on the Tests.Unit
+# sources linked into Tests.Aot: same reason as xUnit1051 above. These fire only in the xunit.v3.aot
+# build of the shared xUnit 2.x sources, where the change cannot be applied without breaking the
+# 2.x project (xUnit 2.x test methods must be instance methods; no TestContext.Current token).
+[Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit/*.cs]
+dotnet_diagnostic.MA0079.severity = none
+dotnet_diagnostic.CA1822.severity = none
+
+# RCS1196 (call extension method as instance method): the Legacy tests call the operators in static
+# form on purpose. On net10.0+ the instance form is ambiguous with System.Linq.AsyncEnumerable (CS0121).
+[Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit/*.cs]
+dotnet_diagnostic.RCS1196.severity = none

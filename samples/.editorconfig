@@ -41,3 +41,12 @@ dotnet_diagnostic.S1118.severity = none
 #   realistic workloads. Splitting would obscure the workload shape
 #   that the scenario measures.
 dotnet_diagnostic.MA0051.severity = none
+
+# VSTHRD200: Use "Async" suffix for async methods.
+#   [Benchmark] scenario methods are named for the BDN report
+#   (Scenario_Variant), not as an async API.
+dotnet_diagnostic.VSTHRD200.severity = none
+
+# MA0038: Make method static.
+#   Same reason as CA1822 above: BDN-invoked methods must be instance methods.
+dotnet_diagnostic.MA0038.severity = none

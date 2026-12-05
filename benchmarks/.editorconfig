@@ -62,3 +62,8 @@ dotnet_diagnostic.MA0048.severity = none
 #   workloads (multi-step data generation). Splitting would obscure
 #   the workload shape that the benchmark measures.
 dotnet_diagnostic.MA0051.severity = none
+
+# VSTHRD202: Return the Task directly instead of awaiting it.
+#   [Benchmark] methods await so the measured body includes the async
+#   completion path being benchmarked; eliding the await changes what is measured.
+dotnet_diagnostic.VSTHRD202.severity = none
