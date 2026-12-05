@@ -15,7 +15,7 @@
 		<AssemblyVersion>0.$([System.Version]::Parse($(Version.Split('-')[0])).Minor).0.0</AssemblyVersion>
 		<FileVersion>$([System.Text.RegularExpressions.Regex]::Replace("$(Version)", "[-+].*$", "")).0</FileVersion>
 		<Title>$(AssemblyName)</Title>
-		<Description>Terminal operator extension methods (CountAsync, AnyAsync, FirstAsync, FirstOrDefaultAsync, ToListAsync) for IAsyncEnumerable{T} on net462 and netstandard2.0, where System.Linq.AsyncEnumerable is not available.</Description>
+		<Description>Terminal operator extension methods (CountAsync, AnyAsync, FirstAsync, FirstOrDefaultAsync, ToListAsync) for IAsyncEnumerable{T} on net462 and netstandard2.0, where System.Linq.AsyncEnumerable is not part of the framework.</Description>
 		<PackageProjectUrl>https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions.git</RepositoryUrl>
 		<PackageReadmeFile>README.md</PackageReadmeFile>

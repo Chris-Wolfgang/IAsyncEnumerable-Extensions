@@ -7,7 +7,7 @@ namespace Wolfgang.Extensions.IAsyncEnumerable;
 
 /// <summary>
 /// Terminal operator extension methods for IAsyncEnumerable{T}, for consumers on
-/// net462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.
+/// net462 / netstandard2.0, where System.Linq.AsyncEnumerable is not part of the framework.
 /// </summary>
 // ReSharper disable once InconsistentNaming
 public static class IAsyncEnumerableLegacyExtensions

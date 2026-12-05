@@ -21,7 +21,7 @@ dotnet add package Wolfgang.Extensions.IAsyncEnumerable
 
 **NuGet Package:** [Wolfgang.Extensions.IAsyncEnumerable](https://www.nuget.org/packages/Wolfgang.Extensions.IAsyncEnumerable)
 
-On net462 / netstandard2.0, where `System.Linq.AsyncEnumerable` isn't available, add the companion legacy package for terminal operators (`CountAsync`, `AnyAsync`, `FirstAsync`, `FirstOrDefaultAsync`, `ToListAsync`):
+On net462 / netstandard2.0, where `System.Linq.AsyncEnumerable` isn't part of the framework, add the companion legacy package for terminal operators (`CountAsync`, `AnyAsync`, `FirstAsync`, `FirstOrDefaultAsync`, `ToListAsync`):
 
 ```bash
 dotnet add package Wolfgang.Extensions.IAsyncEnumerable.Legacy
@@ -78,7 +78,7 @@ All seventeen public methods (ten names, with overloads) live on `IAsyncEnumerab
 
 ### Terminal operators (`Wolfgang.Extensions.IAsyncEnumerable.Legacy`, net462 / netstandard2.0 only)
 
-These live on `IAsyncEnumerableLegacyExtensions` (same `Wolfgang.Extensions.IAsyncEnumerable` namespace, separate assembly). They exist only for TFMs where `System.Linq.AsyncEnumerable` isn't available — on net8.0+, use the BCL versions instead.
+These live on `IAsyncEnumerableLegacyExtensions` (same `Wolfgang.Extensions.IAsyncEnumerable` namespace, separate assembly). They exist for TFMs where `System.Linq.AsyncEnumerable` isn't part of the framework. The BCL operators are also available on those TFMs through the [`System.Linq.AsyncEnumerable`](https://www.nuget.org/packages/System.Linq.AsyncEnumerable) NuGet package, and are built into net10.0+. Don't put both in scope: with this package and `System.Linq.AsyncEnumerable` both referenced (for example on net10.0+, where the netstandard2.0 asset of this package still installs), instance-form calls such as `items.CountAsync()` fail with CS0121 (ambiguous call). Drop one of the two, or call the method in static form (`IAsyncEnumerableLegacyExtensions.CountAsync(items)`).
 
 | Method | Purpose |
 |---|---|
