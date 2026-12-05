@@ -30,7 +30,9 @@ convention — there's no formatting/comparison logic to opt in or out of.
 
 Rather than leave that as an unverified claim,
 `tests/Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit/CultureInvarianceTests.cs`
-exercises every public method under `tr-TR` (dotted/dotless I casing trap),
+exercises all 17 public methods of the main package (every overload), and
+`tests/Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit/CultureInvarianceTests.cs`
+the Legacy package's 6 (including `FirstAsync`'s exception message), under `tr-TR` (dotted/dotless I casing trap),
 `de-DE` (decimal comma), `ar-SA` (RTL + Hindi-Arabic digit shapes), `ja-JP`
 (full-width digits), and `zh-CN` (collation), asserting each produces the
 identical result to the culture-invariant baseline. These tests exist to
