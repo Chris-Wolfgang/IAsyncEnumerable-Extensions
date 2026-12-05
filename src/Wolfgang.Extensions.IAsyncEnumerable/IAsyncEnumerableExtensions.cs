@@ -12,9 +12,11 @@ namespace Wolfgang.Extensions.IAsyncEnumerable;
 // ReSharper disable once InconsistentNaming
 public static class IAsyncEnumerableExtensions
 {
-    // Task.FromResult(true) is cached by the runtime on net8.0+ but allocates a
-    // fresh Task<bool> per call on net462/netstandard2.0 — the null-source fast
-    // path (IsNullOrEmptyAsync) shouldn't allocate anywhere.
+    /// <summary>
+    /// A completed <c>Task&lt;bool&gt;</c> holding <see langword="true"/>. Task.FromResult(true) is cached by the
+    /// runtime on net8.0+ but allocates a fresh Task&lt;bool&gt; per call on net462/netstandard2.0; the
+    /// null-source fast path (IsNullOrEmptyAsync) shouldn't allocate anywhere.
+    /// </summary>
     private static readonly Task<bool> CachedTrueTask = Task.FromResult(true);
 
 

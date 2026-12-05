@@ -349,6 +349,12 @@ public static class IAsyncEnumerableLegacyExtensions
     /// Console.WriteLine($"Materialized {items.Count} items");
     /// </code>
     /// </example>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage
+    (
+        "Design",
+        "MA0016:Prefer using collection abstraction instead of implementation",
+        Justification = "Mirrors the return type of System.Linq.AsyncEnumerable.ToListAsync, which this method polyfills."
+    )]
     public static ValueTask<List<T>> ToListAsync<T>
     (
         this IAsyncEnumerable<T> source,

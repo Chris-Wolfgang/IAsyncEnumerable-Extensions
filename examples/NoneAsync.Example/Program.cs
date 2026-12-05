@@ -1,4 +1,4 @@
-using NoneAsyncExample;
+using NoneAsync.Example;
 using Wolfgang.Extensions.IAsyncEnumerable;
 
 // NoneAsync is the async inverse of Any.
@@ -74,7 +74,7 @@ static async IAsyncEnumerable<Order> GenerateOrders()
     }
 }
 
-namespace NoneAsyncExample
+namespace NoneAsync.Example
 {
-    internal record Order(string Id, decimal Amount);
+    internal sealed record Order(string Id, decimal Amount);
 }

@@ -1,4 +1,4 @@
-using ChunkAsyncExample;
+using ChunkAsync.Example;
 using Wolfgang.Extensions.IAsyncEnumerable;
 
 // ChunkAsync splits an IAsyncEnumerable<T> into fixed-size chunks.
@@ -64,7 +64,7 @@ static async IAsyncEnumerable<Record> GenerateRecords(int count)
     }
 }
 
-namespace ChunkAsyncExample
+namespace ChunkAsync.Example
 {
-    internal record Record(int Id, string Name);
+    internal sealed record Record(int Id, string Name);
 }
