@@ -12,7 +12,11 @@ jobs:
   fuzz:
     name: "Run fuzz properties (100,000 cases / 5 min per property)"
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # Each [Fact] in FuzzProperties.cs runs until FUZZ_TIME_SECONDS elapses (the time limit, not
+    # FUZZ_ITERATIONS, is what ends a property), and xUnit runs them one after another, so the job
+    # needs (number of properties x FUZZ_TIME_SECONDS) plus restore/build. 9 x 300 s = 45 min today;
+    # 75 leaves room for a few more properties. Raise it when you add properties.
+    timeout-minutes: 75
     permissions:
       contents: read
       issues: write  # to file an issue on a fuzz-discovered failure
@@ -40,16 +44,21 @@ jobs:
           --logger "console;verbosity=detailed"
 
       - name: File an issue on failure
-        if: failure()
+        # cancelled() too: a run that hits timeout-minutes is cancelled, not failed, and would
+        # otherwise end with no issue and no sign beyond a grey entry in the Actions list.
+        if: failure() || cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
         run: |
           gh issue create \
             --repo "${{ github.repository }}" \
-            --title "Continuous fuzz found a failing case ($(date -u +%Y-%m-%d))" \
+            --title "Continuous fuzz run failed or timed out ($(date -u +%Y-%m-%d))" \
             --label "maintenance - testing" \
             --body "$(cat <<EOF
-          The weekly \`fuzz.yaml\` run failed at 100,000 cases / property.
+          The weekly \`fuzz.yaml\` run failed or did not finish (job status: $JOB_STATUS).
+          If it was cancelled, it most likely hit \`timeout-minutes\`: raise it to cover
+          (number of properties x FUZZ_TIME_SECONDS) plus build time.
 
           Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
