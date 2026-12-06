@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795932860879,
+  "lastUpdate": 1796537718632,
   "repoUrl": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions",
   "entries": {
     "Mutation score": [
@@ -225,6 +225,38 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/commit/3ed106400f605aa136080a5041f834e2a87a5989"
         },
         "date": 1795932856256,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "fb858e55cc68131164bdfe4f8303d146757f4691",
+          "message": "chore: clear the example and src analyzer notes (IDE0130, CA1852, RCS1181, MA0016) (#828)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T03:36:03Z",
+          "url": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/commit/fb858e55cc68131164bdfe4f8303d146757f4691"
+        },
+        "date": 1796537713604,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
