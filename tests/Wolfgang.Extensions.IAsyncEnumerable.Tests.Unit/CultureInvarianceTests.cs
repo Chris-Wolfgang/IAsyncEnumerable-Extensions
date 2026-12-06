@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -189,6 +190,139 @@ public sealed class CultureInvarianceTests
 
             Assert.Equal(3, windows.Count);
             Assert.Equal([3, 4, 5], windows[2]);
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task ChunkAsync_with_token_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            var chunks = new List<int[]>();
+            await foreach (var chunk in CreateRange(1, 7).ChunkAsync(3, CancellationToken.None))
+            {
+                chunks.Add([.. chunk]);
+            }
+
+            Assert.Equal([[1, 2, 3], [4, 5, 6], [7]], chunks);
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task ChunkAsync_with_initialCapacity_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            var chunks = new List<int[]>();
+            await foreach (var chunk in CreateRange(1, 7).ChunkAsync(3, 1, CancellationToken.None))
+            {
+                chunks.Add([.. chunk]);
+            }
+
+            Assert.Equal([[1, 2, 3], [4, 5, 6], [7]], chunks);
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task DoAsync_async_action_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            var seen = new List<int>();
+            var yielded = new List<int>();
+            await foreach (var item in CreateRange(1, 5).DoAsync(x => { seen.Add(x); return Task.CompletedTask; }))
+            {
+                yielded.Add(item);
+            }
+
+            Assert.Equal(Enumerable.Range(1, 5), seen);
+            Assert.Equal(Enumerable.Range(1, 5), yielded);
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task ForEachAsync_async_action_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            var sum = 0;
+            await CreateRange(1, 5).ForEachAsync(x => { sum += x; return Task.CompletedTask; });
+            Assert.Equal(15, sum);
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task IsNullOrEmptyAsync_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            Assert.True(await ((IAsyncEnumerable<int>?)null).IsNullOrEmptyAsync());
+            Assert.True(await TestSources.Create<int>().IsNullOrEmptyAsync());
+            Assert.False(await TestSources.Create(1).IsNullOrEmptyAsync());
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task NoneAsync_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            Assert.True(await TestSources.Create<int>().NoneAsync());
+            Assert.False(await TestSources.Create(1, 2, 3).NoneAsync());
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task SlidingWindowAsync_with_token_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            var windows = new List<int[]>();
+            await foreach (var window in CreateRange(1, 4).SlidingWindowAsync(2, CancellationToken.None))
+            {
+                windows.Add([.. window]);
+            }
+
+            Assert.Equal([[1, 2], [2, 3], [3, 4]], windows);
+        });
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(HostileCultures))]
+    public async Task SlidingWindowAsync_with_initialCapacity_under_hostile_culture_matches_invariant_result(CultureInfo culture)
+    {
+        await RunUnderCultureAsync(culture, async () =>
+        {
+            var windows = new List<int[]>();
+            await foreach (var window in CreateRange(1, 4).SlidingWindowAsync(2, 1, CancellationToken.None))
+            {
+                windows.Add([.. window]);
+            }
+
+            Assert.Equal([[1, 2], [2, 3], [3, 4]], windows);
         });
     }
 
