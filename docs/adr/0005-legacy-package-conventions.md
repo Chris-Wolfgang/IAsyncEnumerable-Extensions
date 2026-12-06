@@ -63,3 +63,24 @@ asymmetry reads as decision, not drift.
 - When Legacy reaches 1.0, its csproj must switch from the derived
   expression to a fixed `1.0.0.0` pin — a conscious, reviewed step, exactly
   like ADR-0001's MAJOR-bump rule.
+
+## Amendment (2026-12-05, #813)
+
+Two premises above do not hold, and are corrected here; the decisions stand.
+
+- "`System.Linq.AsyncEnumerable` is not available" on net462 / netstandard2.0:
+  it is not part of those frameworks, but the `System.Linq.AsyncEnumerable`
+  NuGet package (10.0.0) targets net462 and netstandard2.0 as well as
+  net8.0+. It is built into the framework only from net10.0.
+- Decision 1's "cannot be referenced into ambiguity": a netstandard2.0 asset
+  is usable from every modern TFM, so the package can still be installed into
+  a net8.0+ project, directly or transitively. With both this package and
+  `System.Linq.AsyncEnumerable` in scope (net10.0+, or the NuGet package on
+  any target), instance-form calls fail with CS0121 (reproduced on net10.0
+  with `CountAsync` and `AnyAsync`). Having no net8.0+ target removes the
+  per-TFM `#if` surface, not the ambiguity. The workaround is to drop one of
+  the two references or call the method in static form
+  (`IAsyncEnumerableLegacyExtensions.CountAsync(items)`), as
+  `Legacy.Tests.Unit/LinqParityTests.cs` does. The README and docs site now
+  say this. Whether the package should guard against it, or be retired in
+  favour of the Microsoft package, is a separate decision.

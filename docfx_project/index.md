@@ -256,7 +256,7 @@ await foreach (var window in readings.SlidingWindowAsync(3))
 
 ### Legacy Terminal Operators (`Wolfgang.Extensions.IAsyncEnumerable.Legacy`)
 
-A companion package for consumers on **net462 / netstandard2.0**, where the BCL's `System.Linq.AsyncEnumerable` is not available. It provides 6 terminal operators on `IAsyncEnumerableLegacyExtensions` (same `Wolfgang.Extensions.IAsyncEnumerable` namespace):
+A companion package for consumers on **net462 / netstandard2.0**, where the BCL's `System.Linq.AsyncEnumerable` is not part of the framework. It provides 6 terminal operators on `IAsyncEnumerableLegacyExtensions` (same `Wolfgang.Extensions.IAsyncEnumerable` namespace):
 
 - `CountAsync<T>` — counts the elements in the sequence
 - `AnyAsync<T>` — determines whether the sequence contains any elements
@@ -265,7 +265,7 @@ A companion package for consumers on **net462 / netstandard2.0**, where the BCL'
 - `FirstOrDefaultAsync<T>` — returns the first element, or `default(T)` if empty
 - `ToListAsync<T>` — materializes the sequence into a `List<T>`
 
-The package targets **only** net462 and netstandard2.0, so there is no ambiguous-call risk with `System.Linq.AsyncEnumerable` on net8.0+ — it simply doesn't apply there.
+The package targets only net462 and netstandard2.0, but a netstandard2.0 asset can still be installed into a net8.0+ project, directly or through another library that depends on it. If both this package and `System.Linq.AsyncEnumerable` are in scope (it is built into net10.0+, and available on earlier targets, net462 and netstandard2.0 included, as the [`System.Linq.AsyncEnumerable`](https://www.nuget.org/packages/System.Linq.AsyncEnumerable) NuGet package), instance-form calls such as `items.CountAsync()` fail with CS0121 (ambiguous call). Drop one of the two references, or call the method in static form (`IAsyncEnumerableLegacyExtensions.CountAsync(items)`).
 
 ```bash
 dotnet add package Wolfgang.Extensions.IAsyncEnumerable.Legacy
