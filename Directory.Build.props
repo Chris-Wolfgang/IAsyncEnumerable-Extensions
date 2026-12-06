@@ -25,6 +25,16 @@
     <!-- Treat warnings as errors in Release builds -->
     <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
 
+    <!-- The "X doesn't support netY and has not been tested with it" notices carry no warning
+         code, so TreatWarningsAsErrors never sees them; they only bury real warnings. Two
+         packages raise them here, both accepted on purpose:
+         - System.IO.Hashing 11.x, pulled in by Microsoft.SourceLink.GitHub 11.x (build-time only,
+           PrivateAssets="all", so it is not a dependency of the packed library) on every target
+           below net10.0.
+         - Microsoft.Bcl.AsyncInterfaces 11.x on the netcoreapp3.1 - net7.0 test targets, which
+           consume the library's netstandard2.0 asset by design and pass their tests. -->
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+
     <!-- XML documentation for every library under src/ (fleet initiative D3).
          With TreatWarningsAsErrors above, a public member without a doc
          comment (CS1591) fails the Release build - that is the point. Scoped
