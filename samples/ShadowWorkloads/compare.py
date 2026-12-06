@@ -3,9 +3,8 @@
 
 Gate = allocation (hard, fails on > ALLOCATION_TOLERANCE regression).
 Latency is reported but advisory-only — shared GitHub-hosted runner
-wall-clock is too noisy to fail on (see reference_thorough_review_impl_patterns:
-the same reasoning dropped the #147 24h soak and made #152/#140's gate
-allocation-only across the fleet).
+wall-clock is too noisy to fail on (the same reasoning dropped the #147 24h
+soak and made the #152/#140 gates allocation-only).
 
 Usage:
     python3 compare.py <results-directory> <baseline.json>
