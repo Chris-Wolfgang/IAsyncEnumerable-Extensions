@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<coverage version="1.0" date="2026-12-07_23-40-19" tag="">
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions" coveredlines="192" coverablelines="192" totallines="1214" coveredbranches="108" totalbranches="108" coveredcodeelements="29" fullcoveredcodeelements="29" totalcodeelements="29" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable.Legacy">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions" coveredlines="66" coverablelines="66" totallines="396" coveredbranches="26" totalbranches="26" coveredcodeelements="12" fullcoveredcodeelements="12" totalcodeelements="12" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.AnyAsyncTests/&lt;&gt;c" coveredlines="81" coverablelines="81" totallines="187" coveredbranches="3" totalbranches="6" coveredcodeelements="12" fullcoveredcodeelements="12" totalcodeelements="12" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.CountAsyncTests/&lt;&gt;c__DisplayClass0_0" coveredlines="41" coverablelines="41" totallines="106" coveredbranches="0" totalbranches="0" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.CultureInvarianceTests" coveredlines="66" coverablelines="66" totallines="150" coveredbranches="0" totalbranches="0" coveredcodeelements="16" fullcoveredcodeelements="16" totalcodeelements="16" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.DeepBehaviorTests/InstrumentedAsyncEnumerable`1" coveredlines="82" coverablelines="82" totallines="203" coveredbranches="7" totalbranches="8" coveredcodeelements="18" fullcoveredcodeelements="18" totalcodeelements="18" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.FirstAsyncTests/&lt;&gt;c__DisplayClass0_0" coveredlines="30" coverablelines="30" totallines="79" coveredbranches="0" totalbranches="0" coveredcodeelements="5" fullcoveredcodeelements="5" totalcodeelements="5" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.FirstOrDefaultAsyncTests/&lt;&gt;c__DisplayClass0_0" coveredlines="35" coverablelines="35" totallines="99" coveredbranches="0" totalbranches="0" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.LinqParityTests" coveredlines="115" coverablelines="115" totallines="266" coveredbranches="15" totalbranches="18" coveredcodeelements="24" fullcoveredcodeelements="24" totalcodeelements="24" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.ScriptedSource" coveredlines="30" coverablelines="30" totallines="88" coveredbranches="10" totalbranches="10" coveredcodeelements="9" fullcoveredcodeelements="9" totalcodeelements="9" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.TestSources/&lt;Create&gt;d__0`1" coveredlines="15" coverablelines="15" totallines="55" coveredbranches="10" totalbranches="12" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit.ToListAsyncTests/&lt;&gt;c__DisplayClass0_0" coveredlines="47" coverablelines="47" totallines="119" coveredbranches="0" totalbranches="0" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Concurrency">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Concurrency.ConcurrencyStressTests" coveredlines="155" coverablelines="155" totallines="311" coveredbranches="65" totalbranches="73" coveredcodeelements="20" fullcoveredcodeelements="20" totalcodeelements="20" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable.Tests.DocExamples">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.DocExamples.DocExample" coveredlines="21" coverablelines="21" totallines="263" coveredbranches="0" totalbranches="0" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.DocExamples.DocExampleCompiler" coveredlines="39" coverablelines="39" totallines="120" coveredbranches="4" totalbranches="4" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.DocExamples.DocExampleSource" coveredlines="58" coverablelines="58" totallines="263" coveredbranches="30" totalbranches="32" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.DocExamples.DocExampleTests" coveredlines="34" coverablelines="34" totallines="113" coveredbranches="0" totalbranches="0" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Fuzz">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Fuzz.FuzzProperties" coveredlines="169" coverablelines="169" totallines="314" coveredbranches="57" totalbranches="72" coveredcodeelements="23" fullcoveredcodeelements="23" totalcodeelements="23" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit">
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.ChunkAsyncTests" coveredlines="155" coverablelines="155" totallines="349" coveredbranches="6" totalbranches="6" coveredcodeelements="28" fullcoveredcodeelements="28" totalcodeelements="28" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.CultureInvarianceTests" coveredlines="186" coverablelines="186" totallines="360" coveredbranches="53" totalbranches="62" coveredcodeelements="37" fullcoveredcodeelements="37" totalcodeelements="37" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.DeepBehaviorTests" coveredlines="134" coverablelines="134" totallines="352" coveredbranches="43" totalbranches="48" coveredcodeelements="26" fullcoveredcodeelements="26" totalcodeelements="26" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.DistinctUntilChangedAsyncTests" coveredlines="152" coverablelines="152" totallines="413" coveredbranches="19" totalbranches="20" coveredcodeelements="36" fullcoveredcodeelements="36" totalcodeelements="36" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.DoAsyncTests" coveredlines="221" coverablelines="221" totallines="486" coveredbranches="18" totalbranches="20" coveredcodeelements="32" fullcoveredcodeelements="32" totalcodeelements="32" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.ForEachAsyncTests" coveredlines="179" coverablelines="179" totallines="392" coveredbranches="8" totalbranches="16" coveredcodeelements="26" fullcoveredcodeelements="26" totalcodeelements="26" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.IsEmptyAsyncTests" coveredlines="30" coverablelines="30" totallines="86" coveredbranches="0" totalbranches="0" coveredcodeelements="6" fullcoveredcodeelements="6" totalcodeelements="6" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.IsNullOrEmptyAsyncTests/&lt;&gt;c__DisplayClass4_0" coveredlines="29" coverablelines="29" totallines="92" coveredbranches="0" totalbranches="0" coveredcodeelements="6" fullcoveredcodeelements="6" totalcodeelements="6" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.LinqParityTests" coveredlines="116" coverablelines="116" totallines="274" coveredbranches="17" totalbranches="20" coveredcodeelements="22" fullcoveredcodeelements="22" totalcodeelements="22" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.NoneAsyncTests" coveredlines="99" coverablelines="99" totallines="243" coveredbranches="2" totalbranches="4" coveredcodeelements="17" fullcoveredcodeelements="17" totalcodeelements="17" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.ScanAsyncTests" coveredlines="70" coverablelines="70" totallines="185" coveredbranches="6" totalbranches="6" coveredcodeelements="15" fullcoveredcodeelements="15" totalcodeelements="15" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.ScriptedSource" coveredlines="30" coverablelines="30" totallines="88" coveredbranches="10" totalbranches="10" coveredcodeelements="9" fullcoveredcodeelements="9" totalcodeelements="9" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.ShortCircuitTests/&lt;IsEmptyAsync_only_enumerates_first_item&gt;d__0" coveredlines="18" coverablelines="18" totallines="53" coveredbranches="0" totalbranches="0" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.SlidingWindowAsyncTests" coveredlines="136" coverablelines="136" totallines="352" coveredbranches="6" totalbranches="6" coveredcodeelements="26" fullcoveredcodeelements="26" totalcodeelements="26" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.TestSources/&lt;Create&gt;d__0`1" coveredlines="14" coverablelines="14" totallines="54" coveredbranches="9" totalbranches="10" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.TokenForwardingTests/TokenCapturingAsyncEnumerable" coveredlines="54" coverablelines="54" totallines="227" coveredbranches="2" totalbranches="2" coveredcodeelements="26" fullcoveredcodeelements="26" totalcodeelements="26" />
+    <class name="Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit.TrackingAsyncEnumerable" coveredlines="4" coverablelines="4" totallines="22" coveredbranches="0" totalbranches="0" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+  </assembly>
+</coverage>

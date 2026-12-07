@@ -20,6 +20,24 @@ references:
   isSpec: "True"
   fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync
   nameWithType: IAsyncEnumerableExtensions.ChunkAsync
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32)
+  name: ChunkAsync<T>(IAsyncEnumerable<T>, int)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_ChunkAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Int32_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32)
+  name.vb: ChunkAsync(Of T)(IAsyncEnumerable(Of T), Integer)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync<T>(System.Collections.Generic.IAsyncEnumerable<T>, int)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), Integer)
+  nameWithType: IAsyncEnumerableExtensions.ChunkAsync<T>(IAsyncEnumerable<T>, int)
+  nameWithType.vb: IAsyncEnumerableExtensions.ChunkAsync(Of T)(IAsyncEnumerable(Of T), Integer)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: ChunkAsync<T>(IAsyncEnumerable<T>, int, int, CancellationToken)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_ChunkAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: ChunkAsync(Of T)(IAsyncEnumerable(Of T), Integer, Integer, CancellationToken)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync<T>(System.Collections.Generic.IAsyncEnumerable<T>, int, int, System.Threading.CancellationToken)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: IAsyncEnumerableExtensions.ChunkAsync<T>(IAsyncEnumerable<T>, int, int, CancellationToken)
+  nameWithType.vb: IAsyncEnumerableExtensions.ChunkAsync(Of T)(IAsyncEnumerable(Of T), Integer, Integer, CancellationToken)
 - uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Threading.CancellationToken)
   name: ChunkAsync<T>(IAsyncEnumerable<T>, int, CancellationToken)
   href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_ChunkAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Int32_System_Threading_CancellationToken_
@@ -29,6 +47,38 @@ references:
   fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ChunkAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), Integer, System.Threading.CancellationToken)
   nameWithType: IAsyncEnumerableExtensions.ChunkAsync<T>(IAsyncEnumerable<T>, int, CancellationToken)
   nameWithType.vb: IAsyncEnumerableExtensions.ChunkAsync(Of T)(IAsyncEnumerable(Of T), Integer, CancellationToken)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync*
+  name: DistinctUntilChangedAsync
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_DistinctUntilChangedAsync_
+  commentId: Overload:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync
+  nameWithType: IAsyncEnumerableExtensions.DistinctUntilChangedAsync
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Collections.Generic.IEqualityComparer{``0},System.Threading.CancellationToken)
+  name: DistinctUntilChangedAsync<T>(IAsyncEnumerable<T>, IEqualityComparer<T>?, CancellationToken)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_DistinctUntilChangedAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Collections_Generic_IEqualityComparer___0__System_Threading_CancellationToken_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Collections.Generic.IEqualityComparer{``0},System.Threading.CancellationToken)
+  name.vb: DistinctUntilChangedAsync(Of T)(IAsyncEnumerable(Of T), IEqualityComparer(Of T), CancellationToken)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync<T>(System.Collections.Generic.IAsyncEnumerable<T>, System.Collections.Generic.IEqualityComparer<T>?, System.Threading.CancellationToken)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), System.Collections.Generic.IEqualityComparer(Of T), System.Threading.CancellationToken)
+  nameWithType: IAsyncEnumerableExtensions.DistinctUntilChangedAsync<T>(IAsyncEnumerable<T>, IEqualityComparer<T>?, CancellationToken)
+  nameWithType.vb: IAsyncEnumerableExtensions.DistinctUntilChangedAsync(Of T)(IAsyncEnumerable(Of T), IEqualityComparer(Of T), CancellationToken)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync*
+  name: DistinctUntilChangedByAsync
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_DistinctUntilChangedByAsync_
+  commentId: Overload:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync
+  nameWithType: IAsyncEnumerableExtensions.DistinctUntilChangedByAsync
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync``2(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1},System.Threading.CancellationToken)
+  name: DistinctUntilChangedByAsync<T, TKey>(IAsyncEnumerable<T>, Func<T, TKey>, IEqualityComparer<TKey>?, CancellationToken)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_DistinctUntilChangedByAsync__2_System_Collections_Generic_IAsyncEnumerable___0__System_Func___0___1__System_Collections_Generic_IEqualityComparer___1__System_Threading_CancellationToken_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync``2(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1},System.Threading.CancellationToken)
+  name.vb: DistinctUntilChangedByAsync(Of T, TKey)(IAsyncEnumerable(Of T), Func(Of T, TKey), IEqualityComparer(Of TKey), CancellationToken)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync<T, TKey>(System.Collections.Generic.IAsyncEnumerable<T>, System.Func<T, TKey>, System.Collections.Generic.IEqualityComparer<TKey>?, System.Threading.CancellationToken)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DistinctUntilChangedByAsync(Of T, TKey)(System.Collections.Generic.IAsyncEnumerable(Of T), System.Func(Of T, TKey), System.Collections.Generic.IEqualityComparer(Of TKey), System.Threading.CancellationToken)
+  nameWithType: IAsyncEnumerableExtensions.DistinctUntilChangedByAsync<T, TKey>(IAsyncEnumerable<T>, Func<T, TKey>, IEqualityComparer<TKey>?, CancellationToken)
+  nameWithType.vb: IAsyncEnumerableExtensions.DistinctUntilChangedByAsync(Of T, TKey)(IAsyncEnumerable(Of T), Func(Of T, TKey), IEqualityComparer(Of TKey), CancellationToken)
 - uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.DoAsync*
   name: DoAsync
   href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_DoAsync_
@@ -136,6 +186,56 @@ references:
   fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.NoneAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), System.Threading.CancellationToken)
   nameWithType: IAsyncEnumerableExtensions.NoneAsync<T>(IAsyncEnumerable<T>, CancellationToken)
   nameWithType.vb: IAsyncEnumerableExtensions.NoneAsync(Of T)(IAsyncEnumerable(Of T), CancellationToken)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync*
+  name: ScanAsync
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_ScanAsync_
+  commentId: Overload:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync
+  nameWithType: IAsyncEnumerableExtensions.ScanAsync
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync``2(System.Collections.Generic.IAsyncEnumerable{``0},``1,System.Func{``1,``0,``1},System.Threading.CancellationToken)
+  name: ScanAsync<TSource, TAccumulate>(IAsyncEnumerable<TSource>, TAccumulate, Func<TAccumulate, TSource, TAccumulate>, CancellationToken)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_ScanAsync__2_System_Collections_Generic_IAsyncEnumerable___0____1_System_Func___1___0___1__System_Threading_CancellationToken_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync``2(System.Collections.Generic.IAsyncEnumerable{``0},``1,System.Func{``1,``0,``1},System.Threading.CancellationToken)
+  name.vb: ScanAsync(Of TSource, TAccumulate)(IAsyncEnumerable(Of TSource), TAccumulate, Func(Of TAccumulate, TSource, TAccumulate), CancellationToken)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync<TSource, TAccumulate>(System.Collections.Generic.IAsyncEnumerable<TSource>, TAccumulate, System.Func<TAccumulate, TSource, TAccumulate>, System.Threading.CancellationToken)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.ScanAsync(Of TSource, TAccumulate)(System.Collections.Generic.IAsyncEnumerable(Of TSource), TAccumulate, System.Func(Of TAccumulate, TSource, TAccumulate), System.Threading.CancellationToken)
+  nameWithType: IAsyncEnumerableExtensions.ScanAsync<TSource, TAccumulate>(IAsyncEnumerable<TSource>, TAccumulate, Func<TAccumulate, TSource, TAccumulate>, CancellationToken)
+  nameWithType.vb: IAsyncEnumerableExtensions.ScanAsync(Of TSource, TAccumulate)(IAsyncEnumerable(Of TSource), TAccumulate, Func(Of TAccumulate, TSource, TAccumulate), CancellationToken)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync*
+  name: SlidingWindowAsync
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_SlidingWindowAsync_
+  commentId: Overload:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync
+  nameWithType: IAsyncEnumerableExtensions.SlidingWindowAsync
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32)
+  name: SlidingWindowAsync<T>(IAsyncEnumerable<T>, int)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_SlidingWindowAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Int32_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32)
+  name.vb: SlidingWindowAsync(Of T)(IAsyncEnumerable(Of T), Integer)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync<T>(System.Collections.Generic.IAsyncEnumerable<T>, int)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), Integer)
+  nameWithType: IAsyncEnumerableExtensions.SlidingWindowAsync<T>(IAsyncEnumerable<T>, int)
+  nameWithType.vb: IAsyncEnumerableExtensions.SlidingWindowAsync(Of T)(IAsyncEnumerable(Of T), Integer)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Int32,System.Threading.CancellationToken)
+  name: SlidingWindowAsync<T>(IAsyncEnumerable<T>, int, int, CancellationToken)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_SlidingWindowAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Int32_System_Int32_System_Threading_CancellationToken_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Int32,System.Threading.CancellationToken)
+  name.vb: SlidingWindowAsync(Of T)(IAsyncEnumerable(Of T), Integer, Integer, CancellationToken)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync<T>(System.Collections.Generic.IAsyncEnumerable<T>, int, int, System.Threading.CancellationToken)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), Integer, Integer, System.Threading.CancellationToken)
+  nameWithType: IAsyncEnumerableExtensions.SlidingWindowAsync<T>(IAsyncEnumerable<T>, int, int, CancellationToken)
+  nameWithType.vb: IAsyncEnumerableExtensions.SlidingWindowAsync(Of T)(IAsyncEnumerable(Of T), Integer, Integer, CancellationToken)
+- uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Threading.CancellationToken)
+  name: SlidingWindowAsync<T>(IAsyncEnumerable<T>, int, CancellationToken)
+  href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.html#Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableExtensions_SlidingWindowAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Int32_System_Threading_CancellationToken_
+  commentId: M:Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Int32,System.Threading.CancellationToken)
+  name.vb: SlidingWindowAsync(Of T)(IAsyncEnumerable(Of T), Integer, CancellationToken)
+  fullName: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync<T>(System.Collections.Generic.IAsyncEnumerable<T>, int, System.Threading.CancellationToken)
+  fullName.vb: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableExtensions.SlidingWindowAsync(Of T)(System.Collections.Generic.IAsyncEnumerable(Of T), Integer, System.Threading.CancellationToken)
+  nameWithType: IAsyncEnumerableExtensions.SlidingWindowAsync<T>(IAsyncEnumerable<T>, int, CancellationToken)
+  nameWithType.vb: IAsyncEnumerableExtensions.SlidingWindowAsync(Of T)(IAsyncEnumerable(Of T), Integer, CancellationToken)
 - uid: Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions
   name: IAsyncEnumerableLegacyExtensions
   href: api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.html

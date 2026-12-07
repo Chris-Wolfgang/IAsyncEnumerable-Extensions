@@ -1,4 +1,5 @@
 {
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
   "source_base_path": "D:/a/IAsyncEnumerable-Extensions/IAsyncEnumerable-Extensions/docfx_project",
   "xrefmap": "xrefmap.yml",
   "files": [
@@ -46,7 +47,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions",
-      "Summary": "<p sourcefile=\"api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.yml\" sourcestartlinenumber=\"1\">Terminal operator extension methods for IAsyncEnumerable{T}, for consumers on\nnet462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.</p>\n"
+      "Summary": "<p sourcefile=\"api/Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.yml\" sourcestartlinenumber=\"1\">Terminal operator extension methods for IAsyncEnumerable{T}, for consumers on\nnet462 / netstandard2.0, where System.Linq.AsyncEnumerable is not part of the framework.</p>\n"
     },
     {
       "type": "ManagedReference",

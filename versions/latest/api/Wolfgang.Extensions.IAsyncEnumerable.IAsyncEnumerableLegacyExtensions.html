@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class IAsyncEnumerableLegacyExtensions | Wolfgang.Extensions.IAsyncEnumerable Documentation ">
       
-      <meta name="description" content="Terminal operator extension methods for IAsyncEnumerable{T}, for consumers on net462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.">
+      <meta name="description" content="Terminal operator extension methods for IAsyncEnumerable{T}, for consumers on net462 / netstandard2.0, where System.Linq.AsyncEnumerable is not part of the framework.">
       <link rel="icon" href="../favicon.svg">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/new/v0.6.0/apiSpec/new?filename=Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/new/v0.7.0/apiSpec/new?filename=Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -75,16 +75,16 @@
 
 
   <h1 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions" class="text-break">
-Class IAsyncEnumerableLegacyExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L13"><i class="bi bi-code-slash"></i></a>
+Class IAsyncEnumerableLegacyExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L13"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="Wolfgang.html">Wolfgang</a>.<a class="xref" href="Wolfgang.Extensions.html">Extensions</a>.<a class="xref" href="Wolfgang.Extensions.IAsyncEnumerable.html">IAsyncEnumerable</a></dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">Wolfgang</span>.<span class="xref">Extensions</span>.<a class="xref" href="Wolfgang.Extensions.IAsyncEnumerable.html">IAsyncEnumerable</a></dd></dl>
   <dl><dt>Assembly</dt><dd>Wolfgang.Extensions.IAsyncEnumerable.Legacy.dll</dd></dl>
   </div>
 
   <div class="markdown summary"><p>Terminal operator extension methods for IAsyncEnumerable{T}, for consumers on
-net462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.</p>
+net462 / netstandard2.0, where System.Linq.AsyncEnumerable is not part of the framework.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -144,7 +144,7 @@ net462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.</p>
 
   <h3 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_AnyAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Func___0_System_Boolean__System_Threading_CancellationToken_" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.AnyAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Boolean},System.Threading.CancellationToken)">
   AnyAsync&lt;T&gt;(IAsyncEnumerable&lt;T&gt;, Func&lt;T, bool&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L149"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Asynchronously determines whether any element of a sequence satisfies a condition.</p>
@@ -171,7 +171,7 @@ net462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.</p>
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
-    <dd><p>true if any elements in the source sequence pass the test in the specified predicate; otherwise, false.</p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if any elements in the source sequence pass the test in the specified predicate; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
 </dd>
   </dl>
 
@@ -185,6 +185,12 @@ net462 / netstandard2.0 where System.Linq.AsyncEnumerable is not available.</p>
 
 
 
+
+  <h4 class="section" id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_AnyAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Func___0_System_Boolean__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (await source.AnyAsync(x =&gt; x &lt; 0))
+{
+    Console.WriteLine("Found a negative value.");
+}</code></pre>
 
 
 
@@ -205,7 +211,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
   <h3 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_AnyAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken_" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.AnyAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Threading.CancellationToken)">
   AnyAsync&lt;T&gt;(IAsyncEnumerable&lt;T&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L112"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Asynchronously determines whether a sequence contains any elements.</p>
@@ -229,7 +235,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
-    <dd><p>true if the source sequence contains any elements; otherwise, false.</p>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the source sequence contains any elements; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
 </dd>
   </dl>
 
@@ -243,6 +249,12 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
 
 
+
+  <h4 class="section" id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_AnyAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">if (await source.AnyAsync())
+{
+    Console.WriteLine("The stream has at least one item.");
+}</code></pre>
 
 
 
@@ -263,7 +275,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
   <h3 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_CountAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken_" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.CountAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Threading.CancellationToken)">
   CountAsync&lt;T&gt;(IAsyncEnumerable&lt;T&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L39"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Asynchronously counts the elements in a sequence.</p>
@@ -302,6 +314,10 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_CountAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var count = await source.CountAsync();
+Console.WriteLine($"{count} items");</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -313,6 +329,11 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
     <dd><p>Thrown when <code class="paramref">token</code> is canceled before or during enumeration.
 Delivered through the returned <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask&lt;TResult&gt;</a>.</p>
 </dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.overflowexception">OverflowException</a></dt>
+    <dd><p>Thrown when <code class="paramref">source</code> contains more than <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.maxvalue">MaxValue</a> elements,
+as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.enumerable">Enumerable</a>'s <code>Count</code> does.
+Delivered through the returned <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask&lt;TResult&gt;</a>.</p>
+</dd>
   </dl>
 
 
@@ -321,7 +342,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
   <h3 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_FirstAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken_" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.FirstAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Threading.CancellationToken)">
   FirstAsync&lt;T&gt;(IAsyncEnumerable&lt;T&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L193"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L236"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Asynchronously returns the first element of a sequence.</p>
@@ -360,6 +381,11 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_FirstAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">// Throws InvalidOperationException when the stream is empty
+var first = await source.FirstAsync();
+Console.WriteLine($"First item: {first}");</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -382,7 +408,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
   <h3 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_FirstOrDefaultAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken_" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.FirstOrDefaultAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Threading.CancellationToken)">
   FirstOrDefaultAsync&lt;T&gt;(IAsyncEnumerable&lt;T&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L249"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L299"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Asynchronously returns the first element of a sequence, or a default value if the sequence
@@ -423,6 +449,11 @@ if the sequence contains no elements.</p>
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_FirstOrDefaultAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">// 0 (default(int)) when the stream is empty
+var first = await source.FirstOrDefaultAsync();
+Console.WriteLine($"First item or default: {first}");</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -442,7 +473,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
   <h3 id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_ToListAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken_" data-uid="Wolfgang.Extensions.IAsyncEnumerable.IAsyncEnumerableLegacyExtensions.ToListAsync``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Threading.CancellationToken)">
   ToListAsync&lt;T&gt;(IAsyncEnumerable&lt;T&gt;, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L296"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L352"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Asynchronously creates a List{T} from an IAsyncEnumerable{T}.</p>
@@ -450,7 +481,8 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ValueTask&lt;List&lt;T&gt;&gt; ToListAsync&lt;T&gt;(this IAsyncEnumerable&lt;T&gt; source, CancellationToken token = default)</code></pre>
+    <pre><code class="lang-csharp hljs">[SuppressMessage(&quot;Design&quot;, &quot;MA0016:Prefer using collection abstraction instead of implementation&quot;, Justification = &quot;Mirrors the return type of System.Linq.AsyncEnumerable.ToListAsync, which this method polyfills.&quot;)]
+public static ValueTask&lt;List&lt;T&gt;&gt; ToListAsync&lt;T&gt;(this IAsyncEnumerable&lt;T&gt; source, CancellationToken token = default)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -481,6 +513,10 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_IAsyncEnumerable_IAsyncEnumerableLegacyExtensions_ToListAsync__1_System_Collections_Generic_IAsyncEnumerable___0__System_Threading_CancellationToken__examples">Examples</h4>
+  <pre><code class="lang-csharp">var items = await source.ToListAsync();
+Console.WriteLine($"Materialized {items.Count} items");</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -500,7 +536,7 @@ Delivered through the returned <a class="xref" href="https://learn.microsoft.com
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L13" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/src/Wolfgang.Extensions.IAsyncEnumerable.Legacy/IAsyncEnumerableLegacyExtensions.cs/#L13" class="edit-link">Edit this page</a>
         </div>
 
 

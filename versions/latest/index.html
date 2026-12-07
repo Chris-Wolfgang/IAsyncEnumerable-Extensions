@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/docfx_project/index.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/docfx_project/index.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -74,7 +74,7 @@
 <h1 id="wolfgangextensionsiasyncenumerable">Wolfgang.Extensions.IAsyncEnumerable</h1>
 
 <p>High-performance, production-grade extension methods for <code>IAsyncEnumerable&lt;T&gt;</code> with comprehensive test coverage and strict code quality enforcement.</p>
-<p><a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+<p><a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-Multi--Targeted-purple.svg" alt=".NET"></a>
 <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions"><img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github" alt="GitHub"></a></p>
 <hr>
@@ -96,12 +96,22 @@ await foreach (var chunk in asyncStream.ChunkAsync(maxChunkSize: 100, token: can
 <hr>
 <h2 id="-features">✨ Features</h2>
 <h3 id="current-extension-methods">Current Extension Methods</h3>
-<p>All 9 methods live on <code>IAsyncEnumerableExtensions</code> in the <code>Wolfgang.Extensions.IAsyncEnumerable</code> namespace.</p>
+<p>All 17 public methods (10 names, with overloads) live on <code>IAsyncEnumerableExtensions</code> in the <code>Wolfgang.Extensions.IAsyncEnumerable</code> namespace.</p>
 <h4 id="chunkasynct"><strong><code>ChunkAsync&lt;T&gt;</code></strong></h4>
 <p>Splits an <code>IAsyncEnumerable&lt;T&gt;</code> into fixed-size chunks for batch processing. The last chunk may be smaller than <code>maxChunkSize</code>.</p>
 <pre><code class="lang-csharp">public static IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt; ChunkAsync&lt;T&gt;(
     this IAsyncEnumerable&lt;T&gt; source,
+    int maxChunkSize)
+
+public static IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt; ChunkAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
     int maxChunkSize,
+    CancellationToken token)
+
+public static IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt; ChunkAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    int maxChunkSize,
+    int initialCapacity,
     CancellationToken token = default)
 </code></pre>
 <p><strong>Example:</strong></p>
@@ -110,6 +120,28 @@ await foreach (var batch in numbers.ChunkAsync(50))
 {
     Console.WriteLine($&quot;Processing batch of {batch.Count} items&quot;);
     // Last batch may be smaller than 50
+}
+</code></pre>
+<h4 id="distinctuntilchangedasynct"><strong><code>DistinctUntilChangedAsync&lt;T&gt;</code></strong></h4>
+<p>Drops an element that equals the one immediately before it. Only adjacent repeats are removed: <code>1, 1, 2, 1</code> becomes <code>1, 2, 1</code>. Pass a comparer, or <code>null</code> for <code>EqualityComparer&lt;T&gt;.Default</code>.</p>
+<pre><code class="lang-csharp">public static IAsyncEnumerable&lt;T&gt; DistinctUntilChangedAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    IEqualityComparer&lt;T&gt;? comparer = null,
+    CancellationToken token = default)
+</code></pre>
+<h4 id="distinctuntilchangedbyasynct-tkey"><strong><code>DistinctUntilChangedByAsync&lt;T, TKey&gt;</code></strong></h4>
+<p>Same, comparing a key of each element (like <code>DistinctBy</code>); yields the first element of each run.</p>
+<pre><code class="lang-csharp">public static IAsyncEnumerable&lt;T&gt; DistinctUntilChangedByAsync&lt;T, TKey&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    Func&lt;T, TKey&gt; keySelector,
+    IEqualityComparer&lt;TKey&gt;? comparer = null,
+    CancellationToken token = default)
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="lang-csharp">// Report only when the sign of the reading changes
+await foreach (var reading in readings.DistinctUntilChangedByAsync(x =&gt; Math.Sign(x)))
+{
+    Console.WriteLine($&quot;Sign changed at {reading}&quot;);
 }
 </code></pre>
 <h4 id="doasynct-synchronous-action"><strong><code>DoAsync&lt;T&gt;</code> (Synchronous action)</strong></h4>
@@ -184,8 +216,47 @@ await source.ForEachAsync(async x =&gt; await logger.LogAsync($&quot;Item: {x}&q
     Console.WriteLine(&quot;No expired items.&quot;);
 }
 </code></pre>
+<h4 id="scanasynctsource-taccumulate"><strong><code>ScanAsync&lt;TSource, TAccumulate&gt;</code></strong></h4>
+<p>Running accumulation: yields every intermediate value, like <code>Aggregate</code> emitting at each step. The seed itself is not yielded, so an empty source yields nothing.</p>
+<pre><code class="lang-csharp">public static IAsyncEnumerable&lt;TAccumulate&gt; ScanAsync&lt;TSource, TAccumulate&gt;(
+    this IAsyncEnumerable&lt;TSource&gt; source,
+    TAccumulate seed,
+    Func&lt;TAccumulate, TSource, TAccumulate&gt; accumulator,
+    CancellationToken token = default)
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="lang-csharp">// Running sum: 1, 2, 3, 4 produces 1, 3, 6, 10
+await foreach (var total in numbers.ScanAsync(0, (sum, x) =&gt; sum + x))
+{
+    Console.WriteLine(total);
+}
+</code></pre>
+<h4 id="slidingwindowasynct"><strong><code>SlidingWindowAsync&lt;T&gt;</code></strong></h4>
+<p>Overlapping windows of <code>windowSize</code> consecutive elements as <code>IReadOnlyList&lt;T&gt;</code>, advancing one element at a time. A source shorter than <code>windowSize</code> yields nothing; every window is a new list the consumer may keep.</p>
+<pre><code class="lang-csharp">public static IAsyncEnumerable&lt;IReadOnlyList&lt;T&gt;&gt; SlidingWindowAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    int windowSize)
+
+public static IAsyncEnumerable&lt;IReadOnlyList&lt;T&gt;&gt; SlidingWindowAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    int windowSize,
+    CancellationToken token)
+
+public static IAsyncEnumerable&lt;IReadOnlyList&lt;T&gt;&gt; SlidingWindowAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    int windowSize,
+    int initialCapacity,
+    CancellationToken token = default)
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="lang-csharp">// Moving average over the last three readings
+await foreach (var window in readings.SlidingWindowAsync(3))
+{
+    Console.WriteLine((window[0] + window[1] + window[2]) / 3.0);
+}
+</code></pre>
 <h3 id="legacy-terminal-operators-wolfgangextensionsiasyncenumerablelegacy">Legacy Terminal Operators (<code>Wolfgang.Extensions.IAsyncEnumerable.Legacy</code>)</h3>
-<p>A companion package for consumers on <strong>net462 / netstandard2.0</strong>, where the BCL's <code>System.Linq.AsyncEnumerable</code> is not available. It provides 6 terminal operators on <code>IAsyncEnumerableLegacyExtensions</code> (same <code>Wolfgang.Extensions.IAsyncEnumerable</code> namespace):</p>
+<p>A companion package for consumers on <strong>net462 / netstandard2.0</strong>, where the BCL's <code>System.Linq.AsyncEnumerable</code> is not part of the framework. It provides 6 terminal operators on <code>IAsyncEnumerableLegacyExtensions</code> (same <code>Wolfgang.Extensions.IAsyncEnumerable</code> namespace):</p>
 <ul>
 <li><code>CountAsync&lt;T&gt;</code> — counts the elements in the sequence</li>
 <li><code>AnyAsync&lt;T&gt;</code> — determines whether the sequence contains any elements</li>
@@ -194,7 +265,7 @@ await source.ForEachAsync(async x =&gt; await logger.LogAsync($&quot;Item: {x}&q
 <li><code>FirstOrDefaultAsync&lt;T&gt;</code> — returns the first element, or <code>default(T)</code> if empty</li>
 <li><code>ToListAsync&lt;T&gt;</code> — materializes the sequence into a <code>List&lt;T&gt;</code></li>
 </ul>
-<p>The package targets <strong>only</strong> net462 and netstandard2.0, so there is no ambiguous-call risk with <code>System.Linq.AsyncEnumerable</code> on net8.0+ — it simply doesn't apply there.</p>
+<p>The package targets only net462 and netstandard2.0, but a netstandard2.0 asset can still be installed into a net8.0+ project, directly or through another library that depends on it. If both this package and <code>System.Linq.AsyncEnumerable</code> are in scope (it is built into net10.0+, and available on earlier targets, net462 and netstandard2.0 included, as the <a href="https://www.nuget.org/packages/System.Linq.AsyncEnumerable"><code>System.Linq.AsyncEnumerable</code></a> NuGet package), instance-form calls such as <code>items.CountAsync()</code> fail with CS0121 (ambiguous call). Drop one of the two references, or call the method in static form (<code>IAsyncEnumerableLegacyExtensions.CountAsync(items)</code>).</p>
 <pre><code class="lang-bash">dotnet add package Wolfgang.Extensions.IAsyncEnumerable.Legacy
 </code></pre>
 <hr>
@@ -205,6 +276,7 @@ await source.ForEachAsync(async x =&gt; await logger.LogAsync($&quot;Item: {x}&q
 <li><strong>.NET Standard 2.0</strong> (<code>netstandard2.0</code>)</li>
 <li><strong>.NET 8.0</strong> (<code>net8.0</code>)</li>
 <li><strong>.NET 10.0</strong> (<code>net10.0</code>)</li>
+<li><strong>.NET 11.0</strong> (<code>net11.0</code>)</li>
 </ul>
 <hr>
 <h2 id="-code-quality--static-analysis">🔍 Code Quality &amp; Static Analysis</h2>
@@ -218,6 +290,7 @@ await source.ForEachAsync(async x =&gt; await logger.LogAsync($&quot;Item: {x}&q
 <li><strong>Microsoft.CodeAnalysis.BannedApiAnalyzers</strong> - Prevents usage of banned synchronous APIs</li>
 <li><strong>Meziantou.Analyzer</strong> - Comprehensive code quality rules</li>
 <li><strong>SonarAnalyzer.CSharp</strong> - Industry-standard code analysis</li>
+<li><strong>Microsoft.CodeAnalysis.PublicApiAnalyzers</strong> - Public API surface change detection</li>
 </ol>
 <h3 id="async-first-enforcement">Async-First Enforcement</h3>
 <p>This library uses <strong><code>BannedSymbols.txt</code></strong> to prohibit synchronous APIs and enforce async-first patterns:</p>
@@ -235,7 +308,7 @@ await source.ForEachAsync(async x =&gt; await logger.LogAsync($&quot;Item: {x}&q
 <h2 id="-building-from-source">🛠️ Building from Source</h2>
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
-<li><a href="https://dotnet.microsoft.com/download">.NET 10.0 SDK</a> or later</li>
+<li><a href="https://dotnet.microsoft.com/download">.NET 11.0 SDK</a> or later (the version pinned by <code>global.json</code>)</li>
 <li>Optional: <a href="https://github.com/PowerShell/PowerShell">PowerShell Core</a> for formatting scripts</li>
 </ul>
 <h3 id="build-steps">Build Steps</h3>
@@ -260,27 +333,27 @@ pwsh ./scripts/format.ps1
 <pre><code class="lang-bash"># Format code
 dotnet format
 
-# Verify formatting (as CI does)
+# Verify formatting before you push (CI does not run this)
 dotnet format --verify-no-changes
 </code></pre>
-<p>See <a href="README-FORMATTING.md">README-FORMATTING.md</a> for detailed formatting guidelines.</p>
+<p>See <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/main/docs/README-FORMATTING.md">README-FORMATTING.md</a> for detailed formatting guidelines.</p>
 <h3 id="building-documentation">Building Documentation</h3>
 <p>This project uses <a href="https://dotnet.github.io/docfx/">DocFX</a> to generate API documentation:</p>
-<pre><code class="lang-bash"># Install DocFX (one-time setup)
-dotnet tool install -g docfx
+<pre><code class="lang-bash"># Restore the pinned DocFX from .config/dotnet-tools.json (one-time setup)
+dotnet tool restore
 
 # Generate API metadata and build documentation
 cd docfx_project
-docfx metadata  # Extract API metadata from source code
-docfx build     # Build HTML documentation
+dotnet docfx metadata  # Extract API metadata from source code
+dotnet docfx build     # Build HTML documentation
 
 # Documentation is generated in docfx_project/_site/
 </code></pre>
-<p>The documentation is automatically built and deployed to GitHub Pages when changes are pushed to the <code>main</code> branch.</p>
+<p>The documentation is built and deployed to GitHub Pages when a release is published (<code>release.yaml</code> calls <code>docfx.yaml</code>), or when <code>docfx.yaml</code> is run by hand. A push to <code>main</code> does not deploy it.</p>
 <p><strong>Local Preview:</strong></p>
 <pre><code class="lang-bash"># Serve documentation locally (with live reload)
 cd docfx_project
-docfx build --serve
+dotnet docfx build --serve
 
 # Open http://localhost:8080 in your browser
 </code></pre>
@@ -294,7 +367,7 @@ docfx build --serve
 </ul>
 <hr>
 <h2 id="-contributing">🤝 Contributing</h2>
-<p>Contributions are welcome! Please see <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for:</p>
+<p>Contributions are welcome! Please see <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for:</p>
 <ul>
 <li>Code quality standards</li>
 <li>Build and test instructions</li>
@@ -303,14 +376,14 @@ docfx build --serve
 </ul>
 <hr>
 <h2 id="-license">📄 License</h2>
-<p>This project is licensed under the <strong>MIT License</strong>. See the <a href="LICENSE">LICENSE</a> file for details.</p>
+<p>This project is licensed under the <strong>MIT License</strong>. See the <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/main/LICENSE">LICENSE</a> file for details.</p>
 <hr>
 <h2 id="-documentation">📚 Documentation</h2>
 <ul>
 <li><strong>GitHub Repository:</strong> <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions">https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions</a></li>
 <li><strong>API Documentation:</strong> <a href="https://chris-wolfgang.github.io/IAsyncEnumerable-Extensions/versions/latest/api/Wolfgang.Extensions.IAsyncEnumerable.html">Latest</a></li>
-<li><strong>Formatting Guide:</strong> <a href="README-FORMATTING.md">README-FORMATTING.md</a></li>
-<li><strong>Contributing Guide:</strong> <a href="CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+<li><strong>Formatting Guide:</strong> <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/main/docs/README-FORMATTING.md">README-FORMATTING.md</a></li>
+<li><strong>Contributing Guide:</strong> <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
 </ul>
 <hr>
 <h2 id="-acknowledgments">🙏 Acknowledgments</h2>
@@ -324,7 +397,7 @@ docfx build --serve
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/docfx_project/index.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/docfx_project/index.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

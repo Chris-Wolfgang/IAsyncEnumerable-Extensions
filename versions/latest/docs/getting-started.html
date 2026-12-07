@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/docfx_project/docs/getting-started.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/docfx_project/docs/getting-started.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -90,9 +90,6 @@
 <li>Search for &quot;Wolfgang.Extensions.IAsyncEnumerable&quot;</li>
 <li>Click &quot;Install&quot;</li>
 </ol>
-<blockquote>
-<p><strong>Note:</strong> The NuGet package is coming soon to NuGet.org. Check the <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions">GitHub repository</a> for the latest status.</p>
-</blockquote>
 <h2 id="prerequisites">Prerequisites</h2>
 <p>The library supports multiple .NET versions:</p>
 <ul>
@@ -100,6 +97,7 @@
 <li><strong>.NET Standard 2.0</strong> compatible projects</li>
 <li><strong>.NET 8.0</strong> or later</li>
 <li><strong>.NET 10.0</strong> or later</li>
+<li><strong>.NET 11.0</strong> or later</li>
 </ul>
 <h2 id="basic-usage">Basic Usage</h2>
 <h3 id="import-the-namespace">Import the Namespace</h3>
@@ -158,14 +156,25 @@ public record DataRecord
 <h3 id="method-signature">Method Signature</h3>
 <pre><code class="lang-csharp">public static IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt; ChunkAsync&lt;T&gt;(
     this IAsyncEnumerable&lt;T&gt; source,
+    int maxChunkSize)
+
+public static IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt; ChunkAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
     int maxChunkSize,
+    CancellationToken token)
+
+public static IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt; ChunkAsync&lt;T&gt;(
+    this IAsyncEnumerable&lt;T&gt; source,
+    int maxChunkSize,
+    int initialCapacity,
     CancellationToken token = default)
 </code></pre>
 <h3 id="parameters">Parameters</h3>
 <ul>
 <li><strong>source</strong>: The source <code>IAsyncEnumerable&lt;T&gt;</code> to chunk</li>
 <li><strong>maxChunkSize</strong>: Maximum number of elements in each chunk (must be &gt; 0)</li>
-<li><strong>token</strong>: Optional cancellation token to cancel the operation</li>
+<li><strong>initialCapacity</strong>: Starting length of the working array, from 1 to <code>maxChunkSize</code> (third overload only)</li>
+<li><strong>token</strong>: Cancellation token to cancel the operation (optional on the <code>initialCapacity</code> overload; leave it out of the two-argument call)</li>
 </ul>
 <h3 id="returns">Returns</h3>
 <p>An <code>IAsyncEnumerable&lt;ICollection&lt;T&gt;&gt;</code> where each element is a collection containing up to <code>maxChunkSize</code> items from the source.</p>
@@ -298,6 +307,33 @@ if (await dataStream.NoneAsync(x =&gt; x.IsExpired, cancellationToken))
     Console.WriteLine(&quot;No expired records found&quot;);
 }
 </code></pre>
+<h2 id="distinctuntilchangedasync---drop-adjacent-repeats">DistinctUntilChangedAsync - Drop Adjacent Repeats</h2>
+<pre><code class="lang-csharp">// Emit a status only when it changes
+await foreach (var status in statusStream.DistinctUntilChangedAsync())
+{
+    Console.WriteLine($&quot;Status is now {status}&quot;);
+}
+
+// Compare a key instead of the whole element
+await foreach (var record in dataStream.DistinctUntilChangedByAsync(x =&gt; x.CustomerId))
+{
+    Console.WriteLine($&quot;Next customer: {record.CustomerId}&quot;);
+}
+</code></pre>
+<h2 id="scanasync---running-totals">ScanAsync - Running Totals</h2>
+<pre><code class="lang-csharp">// Yields the running total after each element; the seed (0) is not yielded
+await foreach (var total in amounts.ScanAsync(0m, (sum, x) =&gt; sum + x, cancellationToken))
+{
+    Console.WriteLine($&quot;Running total: {total}&quot;);
+}
+</code></pre>
+<h2 id="slidingwindowasync---overlapping-windows">SlidingWindowAsync - Overlapping Windows</h2>
+<pre><code class="lang-csharp">// Each window is a new IReadOnlyList&lt;T&gt; of the last 5 readings, oldest first
+await foreach (var window in readings.SlidingWindowAsync(5, cancellationToken))
+{
+    Console.WriteLine($&quot;Average of last 5: {window.Average()}&quot;);
+}
+</code></pre>
 <h2 id="next-steps">Next Steps</h2>
 <ul>
 <li>Read the <a href="introduction.html">Introduction</a> to learn more about the library's philosophy</li>
@@ -307,14 +343,13 @@ if (await dataStream.NoneAsync(x =&gt; x.IsExpired, cancellationToken))
 <h2 id="need-help">Need Help?</h2>
 <ul>
 <li><strong>Issues</strong>: Report bugs or request features on <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/issues">GitHub Issues</a></li>
-<li><strong>Discussions</strong>: Ask questions in <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/discussions">GitHub Discussions</a></li>
 <li><strong>Source Code</strong>: View the source on <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions">GitHub</a></li>
 </ul>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.6.0/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/blob/v0.7.0/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>
