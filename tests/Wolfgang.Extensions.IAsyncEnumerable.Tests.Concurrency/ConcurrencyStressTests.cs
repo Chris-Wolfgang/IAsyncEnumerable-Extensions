@@ -219,7 +219,11 @@ public sealed class ConcurrencyStressTests
         {
             var tasks = Enumerable.Range(0, ConcurrentConsumers).Select(async consumerId =>
             {
-                var enumerator = Range(0, 20).GetAsyncEnumerator();
+                // Each consumer enumerates one of the library's iterator
+                // operators (picked by consumerId, so siblings run different
+                // operators side by side). Every pipeline is value-preserving,
+                // so the expected sums and counts are the same for all of them.
+                var enumerator = DisposalPipeline(consumerId % 5, Range(0, 20)).GetAsyncEnumerator();
                 await using (enumerator.ConfigureAwait(false))
                 {
                     // Every third consumer disposes early (via the await-using
@@ -257,6 +261,39 @@ public sealed class ConcurrencyStressTests
                     Assert.Equal(20, count);
                     Assert.Equal(Enumerable.Range(0, 20).Sum(), sum);
                 }
+            }
+        }
+    }
+
+
+
+    /// <summary>
+    /// A value-preserving pipeline over <paramref name="source"/> through one of
+    /// the library's iterator operators, so disposing the returned sequence's
+    /// enumerator early disposes that operator's enumerator.
+    /// </summary>
+    private static IAsyncEnumerable<int> DisposalPipeline(int operatorIndex, IAsyncEnumerable<int> source)
+    {
+        return operatorIndex switch
+        {
+            0 => source.DoAsync(static _ => { }),
+            1 => source.DistinctUntilChangedAsync(),
+            2 => source.ScanAsync(0, static (_, item) => item),
+            3 => Flatten(source.ChunkAsync(1)),
+            _ => Flatten(source.SlidingWindowAsync(1)),
+        };
+    }
+
+
+
+    private static async IAsyncEnumerable<int> Flatten<TList>(IAsyncEnumerable<TList> source)
+        where TList : IEnumerable<int>
+    {
+        await foreach (var list in source.ConfigureAwait(false))
+        {
+            foreach (var item in list)
+            {
+                yield return item;
             }
         }
     }
