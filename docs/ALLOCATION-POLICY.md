@@ -2,15 +2,20 @@
 
 ## No public method is documented as zero-allocation
 
-Every method on `IAsyncEnumerableExtensions` either compiles to an `async`
-state machine (`DoAsync`, `ForEachAsync`, `IsEmptyAsync`,
-`IsNullOrEmptyAsync`, `NoneAsync`) or an async-iterator state machine
-(`ChunkAsync`'s `ChunkCoreAsync`, `DoAsync`'s `DoCoreAsync`, `ScanAsync`'s
-`ScanCoreAsync`, `DistinctUntilChangedAsync`/`DistinctUntilChangedByAsync`'s
+Every public method on `IAsyncEnumerableExtensions` validates its arguments
+and hands off to a private core method that is either an `async` method
+(`ForEachAsync`'s `ForEachActionCoreAsync`/`ForEachFuncCoreAsync`,
+`IsEmptyAsync`'s `IsEmptyCoreAsync`, `NoneAsync`'s `NoneCoreAsync`) or an
+async iterator (`ChunkAsync`'s `ChunkCoreAsync`, `DoAsync`'s `DoCoreAsync`,
+`ScanAsync`'s `ScanCoreAsync`,
+`DistinctUntilChangedAsync`/`DistinctUntilChangedByAsync`'s
 `DistinctUntilChangedCoreAsync`, `SlidingWindowAsync`'s
-`SlidingWindowCoreAsync`) — both allocate a heap-based state-machine object
-on `netstandard2.0`/`net462` by design (the .NET runtime does not
-stack-allocate async/iterator state machines on those TFMs). `ChunkAsync`
+`SlidingWindowCoreAsync`). An async iterator allocates its enumerator object
+on the heap on every runtime, and an `async` method's state machine is boxed
+onto the heap on every runtime once it awaits something that has not
+completed yet. The one exception is `IsNullOrEmptyAsync`, which is not
+`async`: for a `null` source it returns a cached completed task (no
+allocation), and otherwise it returns `IsEmptyAsync`'s task. `ChunkAsync`
 additionally allocates a `T[]` per chunk that grows like `Enumerable.Chunk`'s (from
 four elements, or from `initialCapacity` on the overload that takes one, doubling,
 capped at `maxChunkSize`; each growth and the final trim is an `Array.Resize`), and
@@ -50,9 +55,12 @@ under `benchmarks/` (one class per operator family — see
 `DoAsyncBenchmarks.cs`, `EmptyCheckAsyncBenchmarks.cs`,
 `ForEachAsyncBenchmarks.cs`, `NoneAsyncBenchmarks.cs`,
 `ScanAsyncBenchmarks.cs`, `SlidingWindowAsyncBenchmarks.cs`). `benchmarks.yaml`
-runs the full suite on every push to `main` and publishes results to the
+runs the full suite on every push to `main` that touches the main package
+(`src/Wolfgang.Extensions.IAsyncEnumerable/**`), `benchmarks/**` or the
+workflow file itself (and on a manual run), and publishes results to the
 `gh-pages` trend chart, so a *regression* in bytes-allocated-per-call is
-visible over time for every method, even without a hard zero-byte gate.
+visible over time for every method of the main package, even without a hard
+zero-byte gate.
 That's the right level of enforcement here: catch "this got worse," don't
 assert "this is exactly zero" for methods that were never meant to be.
 
