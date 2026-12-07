@@ -42,6 +42,62 @@ public sealed class DeepBehaviorTests
 
 
     [Fact]
+    public async Task AnyAsync_passes_token_to_GetAsyncEnumerator()
+    {
+        using var cts = new CancellationTokenSource();
+        var fake = new InstrumentedAsyncEnumerable<int>(1, 2, 3);
+
+        var result = await fake.AnyAsync(cts.Token);
+
+        Assert.True(result);
+        Assert.Equal(cts.Token, fake.CapturedToken);
+    }
+
+
+
+    [Fact]
+    public async Task AnyAsync_predicate_passes_token_to_GetAsyncEnumerator()
+    {
+        using var cts = new CancellationTokenSource();
+        var fake = new InstrumentedAsyncEnumerable<int>(1, 2, 3);
+
+        var result = await fake.AnyAsync(static item => item == 3, cts.Token);
+
+        Assert.True(result);
+        Assert.Equal(cts.Token, fake.CapturedToken);
+    }
+
+
+
+    [Fact]
+    public async Task FirstAsync_passes_token_to_GetAsyncEnumerator()
+    {
+        using var cts = new CancellationTokenSource();
+        var fake = new InstrumentedAsyncEnumerable<int>(1, 2, 3);
+
+        var result = await fake.FirstAsync(cts.Token);
+
+        Assert.Equal(1, result);
+        Assert.Equal(cts.Token, fake.CapturedToken);
+    }
+
+
+
+    [Fact]
+    public async Task FirstOrDefaultAsync_passes_token_to_GetAsyncEnumerator()
+    {
+        using var cts = new CancellationTokenSource();
+        var fake = new InstrumentedAsyncEnumerable<int>(1, 2, 3);
+
+        var result = await fake.FirstOrDefaultAsync(cts.Token);
+
+        Assert.Equal(1, result);
+        Assert.Equal(cts.Token, fake.CapturedToken);
+    }
+
+
+
+    [Fact]
     public async Task AnyAsync_predicate_when_predicate_throws_disposes_enumerator()
     {
         var sentinel = new InvalidOperationException("predicate boom");
