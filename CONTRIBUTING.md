@@ -194,7 +194,7 @@ This project uses `.editorconfig` for consistent code style:
 # Format all code
 dotnet format
 
-# Check formatting without changes (CI mode)
+# Check formatting without changes (run before you push; CI does not run this)
 dotnet format --verify-no-changes
 
 # PowerShell formatting script

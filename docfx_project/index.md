@@ -349,7 +349,7 @@ This project uses `.editorconfig` and `dotnet format`:
 # Format code
 dotnet format
 
-# Verify formatting (as CI does)
+# Verify formatting before you push (CI does not run this)
 dotnet format --verify-no-changes
 ```
 
@@ -360,24 +360,24 @@ See [README-FORMATTING.md](https://github.com/Chris-Wolfgang/IAsyncEnumerable-Ex
 This project uses [DocFX](https://dotnet.github.io/docfx/) to generate API documentation:
 
 ```bash
-# Install DocFX (one-time setup)
-dotnet tool install -g docfx
+# Restore the pinned DocFX from .config/dotnet-tools.json (one-time setup)
+dotnet tool restore
 
 # Generate API metadata and build documentation
 cd docfx_project
-docfx metadata  # Extract API metadata from source code
-docfx build     # Build HTML documentation
+dotnet docfx metadata  # Extract API metadata from source code
+dotnet docfx build     # Build HTML documentation
 
 # Documentation is generated in docfx_project/_site/
 ```
 
-The documentation is automatically built and deployed to GitHub Pages when changes are pushed to the `main` branch.
+The documentation is built and deployed to GitHub Pages when a release is published (`release.yaml` calls `docfx.yaml`), or when `docfx.yaml` is run by hand. A push to `main` does not deploy it.
 
 **Local Preview:**
 ```bash
 # Serve documentation locally (with live reload)
 cd docfx_project
-docfx build --serve
+dotnet docfx build --serve
 
 # Open http://localhost:8080 in your browser
 ```

@@ -152,7 +152,7 @@ Branch protection rulesets are managed in GitHub (Settings → Rules → Ruleset
 
 ### Project Directories
 - `src/Wolfgang.Extensions.IAsyncEnumerable/` - Main library source code
-- `tests/` - Unit and integration tests
+- `tests/` - Unit, concurrency-stress, fuzz, doc-example and Native AOT test projects
 - `benchmarks/` - Performance benchmarks
 - `examples/` - Example usage projects
 - `docs/` - Documentation and API reference

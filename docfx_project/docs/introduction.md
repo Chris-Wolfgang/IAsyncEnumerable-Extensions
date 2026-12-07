@@ -148,7 +148,7 @@ The library maintains exceptional code quality through:
 
 1. **8 Specialized Analyzers**: Including AsyncFixer, Roslynator, and SonarAnalyzer
 2. **Banned API Enforcement**: Prevents usage of synchronous and obsolete APIs
-3. **Comprehensive Testing**: High test coverage with both unit and integration tests
+3. **Comprehensive Testing**: High test coverage from unit, concurrency-stress, fuzz, doc-example and Native AOT test projects
 4. **Strict Formatting**: Enforced through `.editorconfig` and `dotnet format`
 5. **Continuous Integration**: Automated builds, tests, and quality checks on every commit
 
