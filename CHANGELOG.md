@@ -19,6 +19,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.7.0] - 2026-12-07
+
+### Added
+
+- `ChunkAsync` and `SlidingWindowAsync` gain an overload with an `initialCapacity` parameter, like `new List<T>(int)`: the working buffer starts at that size instead of four and grows from there, so a caller who knows the typical chunk or window length can avoid the growth steps. The chunks and windows produced are the same as the existing overloads. (#612)
+- Add `DistinctUntilChangedAsync` and its key-selector form `DistinctUntilChangedByAsync`, which drop each element that equals the one immediately before it. (#499)
+- The package now ships a `net11.0` build, and the unit tests run on .NET 11. (#584)
+- `ChunkAsync` and `SlidingWindowAsync` gain a `(source, size)` overload, and their `(source, size, token)` overload no longer defaults the token, so the `initialCapacity` overload is the only one with an optional parameter; every existing call still compiles and behaves the same. (#624)
+- Add `ScanAsync`, which yields every intermediate value of a running accumulation over an `IAsyncEnumerable<T>` (an emitting `Aggregate`). (#498)
+- Add `SlidingWindowAsync`, which yields overlapping windows of a fixed size as `IReadOnlyList<T>`, advancing one element at a time. (#500)
+
+### Fixed
+
+- `ChunkAsync` and `SlidingWindowAsync` now grow their buffers as elements arrive instead of allocating the full `maxChunkSize` / `windowSize` up front, so a large size (for example `int.MaxValue`) on a short source no longer throws `OutOfMemoryException`, as with `Enumerable.Chunk`. (#612)
+- `IsEmptyAsync`, `NoneAsync()` and `NoneAsync(predicate)` now throw `ArgumentNullException` at the call, before returning a task, as `Enumerable.Any` does. Previously the exception surfaced only when the returned task was awaited. Cancellation is still reported through the task. (#503)
+- Both `ForEachAsync` overloads now throw `ArgumentNullException` at the call, before returning a task, like the other operators. Previously the exception surfaced only when the returned task was awaited. Cancellation is still reported through the task. (#611)
+- Legacy `CountAsync` now throws `OverflowException` when the source has more than `int.MaxValue` elements, as `Enumerable.Count` does, instead of silently returning a wrapped negative count. (#610)
+- Packages ship one `THIRD-PARTY-NOTICES.md` - the per-package file generated from each project's own NuGet closure - instead of failing to pack (`NU5118`) because the repository-wide file was still added alongside it. (#439)
+
+### Documentation
+
+- The Legacy package's description, XML docs and README no longer say `System.Linq.AsyncEnumerable` is unavailable on net462 / netstandard2.0 (it ships there as a NuGet package) or that the package cannot cause ambiguous calls on modern targets; they explain the CS0121 case and its workaround. (#824)
+- Document that `ChunkAsync`'s size parameter is named `maxChunkSize`, where `Enumerable.Chunk` calls it `size`; otherwise its results and errors match `Enumerable.Chunk`. (#504)
+- `ChunkAsync` and every method of the Legacy package now carry an `<example>` in their XML documentation, and the `comparer` remark on `DistinctUntilChangedByAsync` names `EqualityComparer<TKey>.Default`. (#557)
+- The XML documentation of `IsEmptyAsync`, `IsNullOrEmptyAsync`, `NoneAsync` and the Legacy `AnyAsync` overloads renders `true` / `false` as language keywords (`<see langword="..."/>`). (#807)
+
+### Internal
+
+- The library is now marked `IsAotCompatible` and `IsTrimmable` on net8.0 and later (net8.0, net10.0, net11.0), so the trim and AOT analyzers run against it. (#485)
+- Raise the `Microsoft.Bcl.AsyncInterfaces` dependency of both packages from 10.0.13 to 11.0.0. (#607)
+- The Legacy package declares `Wolfgang.Extensions.IAsyncEnumerable` as its root namespace (the namespace it already uses), and the Legacy example's namespace matches its folder, clearing two InspectCode `CheckNamespace` findings. No API change. (#461)
+- Multi-target projects no longer use implicit or global usings; every source file declares the `using` directives it needs on every target framework. (#460)
+- The main package's NuGet tags now include `scan`, `distinct-until-changed` and `sliding-window` for the operators added in this release. (#557)
+- Project-file tidy-up: the trim/AOT properties and the C# language version now come only from `Directory.Build.props`, and the test projects use the shared copyright value. (#557)
+- `SlidingWindowAsync` fills its first window in a separate loop, so the `initialCapacity` code has no equivalent mutants; the windows produced are unchanged. (#566)
+- `SlidingWindowAsync` keeps its fill counter saturated at the window size, so it cannot overflow on very long sources. No behaviour change. (#508)
+
 ## [0.6.0] - 2026-08-28
 
 MINOR release: this repo now ships **two** NuGet packages, in lockstep. The
@@ -524,7 +561,8 @@ plus a fix for a Release-build blocker.
 
 - Initial release: `ChunkAsync` extension method for `IAsyncEnumerable<T>`.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/compare/v0.5.4...v0.6.0
 [0.5.4]: https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/compare/v0.5.2...v0.5.3
