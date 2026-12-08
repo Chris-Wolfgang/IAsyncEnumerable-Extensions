@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796669046803,
+  "lastUpdate": 1796739027958,
   "repoUrl": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -17748,6 +17748,954 @@ window.BENCHMARK_DATA = {
             "value": 1042340.5240885416,
             "unit": "ns",
             "range": "± 5193.540848455146"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "64c02280b2aa80ea354ab631f66c401c4395fb09",
+          "message": "chore(pack): advance PackageValidation baseline to 0.7.0 (#843)\n\nThe release is on nuget.org, so the next release validates its API surface\nagainst what actually shipped.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T08:34:13-05:00",
+          "tree_id": "5736d12edc58b07d2f277db6320760c94b9839ca",
+          "url": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/commit/64c02280b2aa80ea354ab631f66c401c4395fb09"
+        },
+        "date": 1796739025331,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 4)",
+            "value": 31687.369506835938,
+            "unit": "ns",
+            "range": "± 190.88461636766172"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 4)",
+            "value": 30263.96437726702,
+            "unit": "ns",
+            "range": "± 228.6626601360944"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 4)",
+            "value": 30310.63715616862,
+            "unit": "ns",
+            "range": "± 152.17867169240034"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 4)",
+            "value": 31850.024007161457,
+            "unit": "ns",
+            "range": "± 214.57996873955088"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 16)",
+            "value": 24611.806209309896,
+            "unit": "ns",
+            "range": "± 78.0851139822592"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 16)",
+            "value": 24489.0008016733,
+            "unit": "ns",
+            "range": "± 119.64288620344301"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 16)",
+            "value": 25156.008178710938,
+            "unit": "ns",
+            "range": "± 73.31732202639145"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 16)",
+            "value": 25555.78044128418,
+            "unit": "ns",
+            "range": "± 109.22485670748848"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 64)",
+            "value": 23514.58896891276,
+            "unit": "ns",
+            "range": "± 96.80825947409248"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 64)",
+            "value": 23472.030476161413,
+            "unit": "ns",
+            "range": "± 73.46477934131964"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 64)",
+            "value": 23384.813634236652,
+            "unit": "ns",
+            "range": "± 69.18112885037661"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 64)",
+            "value": 23466.366460164387,
+            "unit": "ns",
+            "range": "± 99.43717687213716"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 1048576)",
+            "value": 23486.096053059897,
+            "unit": "ns",
+            "range": "± 107.4960982202767"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 1048576)",
+            "value": 22448.034491402763,
+            "unit": "ns",
+            "range": "± 91.35265461973806"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 1024, ChunkSize: 1048576)",
+            "value": 23478.987040201824,
+            "unit": "ns",
+            "range": "± 105.25235694249312"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 1024, ChunkSize: 1048576)",
+            "value": 22676.067708333332,
+            "unit": "ns",
+            "range": "± 123.60511931303061"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 4)",
+            "value": 120121.71310424805,
+            "unit": "ns",
+            "range": "± 181.25738996389194"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 4)",
+            "value": 132218.50777762276,
+            "unit": "ns",
+            "range": "± 1105.8120561013866"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 4)",
+            "value": 120661.30135091145,
+            "unit": "ns",
+            "range": "± 298.5688577340077"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 4)",
+            "value": 121674.86798095703,
+            "unit": "ns",
+            "range": "± 913.4297372720034"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 16)",
+            "value": 98301.20066615513,
+            "unit": "ns",
+            "range": "± 557.740075549295"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 16)",
+            "value": 97839.13676234653,
+            "unit": "ns",
+            "range": "± 243.44699260575277"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 16)",
+            "value": 98586.10331217448,
+            "unit": "ns",
+            "range": "± 457.75937016752124"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 16)",
+            "value": 97836.29764811198,
+            "unit": "ns",
+            "range": "± 546.4751454270803"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 64)",
+            "value": 91943.16307654747,
+            "unit": "ns",
+            "range": "± 165.53105369548717"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 64)",
+            "value": 92024.65758463541,
+            "unit": "ns",
+            "range": "± 401.5101650864735"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 64)",
+            "value": 92780.44205729167,
+            "unit": "ns",
+            "range": "± 269.12553728565194"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 64)",
+            "value": 92025.31156412761,
+            "unit": "ns",
+            "range": "± 302.75674087365206"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 1048576)",
+            "value": 91013.83521321615,
+            "unit": "ns",
+            "range": "± 384.06608760759633"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 1048576)",
+            "value": 88396.30465262277,
+            "unit": "ns",
+            "range": "± 316.5597104413914"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 4096, ChunkSize: 1048576)",
+            "value": 93628.33614095052,
+            "unit": "ns",
+            "range": "± 263.4325657091225"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 4096, ChunkSize: 1048576)",
+            "value": 88781.27416992188,
+            "unit": "ns",
+            "range": "± 445.11850704767494"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 4)",
+            "value": 483746.17714146205,
+            "unit": "ns",
+            "range": "± 2431.81561939758"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 4)",
+            "value": 503082.98151041666,
+            "unit": "ns",
+            "range": "± 3268.0836667481813"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 4)",
+            "value": 482358.05452473956,
+            "unit": "ns",
+            "range": "± 3611.308243576634"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 4)",
+            "value": 524207.44921875,
+            "unit": "ns",
+            "range": "± 2460.415179710768"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 16)",
+            "value": 410683.1338936942,
+            "unit": "ns",
+            "range": "± 1447.1881984809463"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 16)",
+            "value": 387658.3997279576,
+            "unit": "ns",
+            "range": "± 1010.0101854131731"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 16)",
+            "value": 391754.787109375,
+            "unit": "ns",
+            "range": "± 1693.6498935780853"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 16)",
+            "value": 400700.201171875,
+            "unit": "ns",
+            "range": "± 3774.230660295276"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 64)",
+            "value": 368572.25453404017,
+            "unit": "ns",
+            "range": "± 1661.7262068406162"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 64)",
+            "value": 374128.62053571426,
+            "unit": "ns",
+            "range": "± 959.9126882402528"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 64)",
+            "value": 379541.45361328125,
+            "unit": "ns",
+            "range": "± 699.4458083996461"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 64)",
+            "value": 381575.52750651044,
+            "unit": "ns",
+            "range": "± 1149.4642767136445"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 1048576)",
+            "value": 354459.0149113582,
+            "unit": "ns",
+            "range": "± 1958.9320661062202"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 1048576)",
+            "value": 347648.8288386418,
+            "unit": "ns",
+            "range": "± 819.0195670767426"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsync(ItemCount: 16384, ChunkSize: 1048576)",
+            "value": 351445.9892578125,
+            "unit": "ns",
+            "range": "± 1539.6245043470317"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ChunkAsyncBenchmarks.ChunkAsyncWithInitialCapacity(ItemCount: 16384, ChunkSize: 1048576)",
+            "value": 354610.70328776044,
+            "unit": "ns",
+            "range": "± 3932.0526360086546"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedAsync(ItemCount: 1024)",
+            "value": 26749.00063680013,
+            "unit": "ns",
+            "range": "± 253.7240673188753"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedByAsync(ItemCount: 1024)",
+            "value": 23099.171888078963,
+            "unit": "ns",
+            "range": "± 67.51920308869751"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedAsync(ItemCount: 1024)",
+            "value": 26877.05864461263,
+            "unit": "ns",
+            "range": "± 269.55788438699904"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedByAsync(ItemCount: 1024)",
+            "value": 23168.161376953125,
+            "unit": "ns",
+            "range": "± 280.1794035723471"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedAsync(ItemCount: 4096)",
+            "value": 106883.19006347656,
+            "unit": "ns",
+            "range": "± 402.75658305093367"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedByAsync(ItemCount: 4096)",
+            "value": 91634.66601092998,
+            "unit": "ns",
+            "range": "± 351.298004075659"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedAsync(ItemCount: 4096)",
+            "value": 105256.77754720052,
+            "unit": "ns",
+            "range": "± 365.3086951183353"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedByAsync(ItemCount: 4096)",
+            "value": 95194.28910319011,
+            "unit": "ns",
+            "range": "± 307.4637404065406"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedAsync(ItemCount: 16384)",
+            "value": 420692.473820613,
+            "unit": "ns",
+            "range": "± 534.3308549040576"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedByAsync(ItemCount: 16384)",
+            "value": 367214.3790457589,
+            "unit": "ns",
+            "range": "± 1567.771174024935"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedAsync(ItemCount: 16384)",
+            "value": 420088.0579427083,
+            "unit": "ns",
+            "range": "± 1345.1635548720908"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DistinctUntilChangedAsyncBenchmarks.DistinctUntilChangedByAsync(ItemCount: 16384)",
+            "value": 366475.54606119794,
+            "unit": "ns",
+            "range": "± 3585.0907432820836"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_SyncAction(ItemCount: 1024)",
+            "value": 38675.15026855469,
+            "unit": "ns",
+            "range": "± 127.68934416357165"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_AsyncAction(ItemCount: 1024)",
+            "value": 38890.80611746652,
+            "unit": "ns",
+            "range": "± 95.38556748039609"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_SyncAction(ItemCount: 1024)",
+            "value": 38102.730295817055,
+            "unit": "ns",
+            "range": "± 21.149254867851248"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_AsyncAction(ItemCount: 1024)",
+            "value": 39004.24750773112,
+            "unit": "ns",
+            "range": "± 109.54601573631467"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_SyncAction(ItemCount: 4096)",
+            "value": 153592.96883719307,
+            "unit": "ns",
+            "range": "± 307.7672149670736"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_AsyncAction(ItemCount: 4096)",
+            "value": 155485.2289550781,
+            "unit": "ns",
+            "range": "± 270.00492801239125"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_SyncAction(ItemCount: 4096)",
+            "value": 152802.78230794272,
+            "unit": "ns",
+            "range": "± 491.0773564881215"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_AsyncAction(ItemCount: 4096)",
+            "value": 157055.87280273438,
+            "unit": "ns",
+            "range": "± 489.28591449569495"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_SyncAction(ItemCount: 16384)",
+            "value": 611304.2439903846,
+            "unit": "ns",
+            "range": "± 1068.0629482971763"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_AsyncAction(ItemCount: 16384)",
+            "value": 624158.1299525669,
+            "unit": "ns",
+            "range": "± 1243.3029484953654"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_SyncAction(ItemCount: 16384)",
+            "value": 609168.5869140625,
+            "unit": "ns",
+            "range": "± 663.2919657717104"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.DoAsyncBenchmarks.DoAsync_AsyncAction(ItemCount: 16384)",
+            "value": 618421.7835286459,
+            "unit": "ns",
+            "range": "± 1021.7804456469394"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsEmptyAsync_Empty",
+            "value": 59.19059130975178,
+            "unit": "ns",
+            "range": "± 0.26775334091976566"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsEmptyAsync_NonEmpty",
+            "value": 89.34978265421731,
+            "unit": "ns",
+            "range": "± 0.18873058561079598"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsNullOrEmptyAsync_Null",
+            "value": 8.917777251984392,
+            "unit": "ns",
+            "range": "± 0.02518484925998629"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsNullOrEmptyAsync_Empty",
+            "value": 58.61265869935354,
+            "unit": "ns",
+            "range": "± 0.25486729374288125"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsNullOrEmptyAsync_NonEmpty",
+            "value": 87.82910711367926,
+            "unit": "ns",
+            "range": "± 0.7861026902541409"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsEmptyAsync_Empty",
+            "value": 59.78646798928579,
+            "unit": "ns",
+            "range": "± 0.09792137464446647"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsEmptyAsync_NonEmpty",
+            "value": 87.25065728028615,
+            "unit": "ns",
+            "range": "± 0.34884596109286486"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsNullOrEmptyAsync_Null",
+            "value": 9.463839511076609,
+            "unit": "ns",
+            "range": "± 0.0443557301921057"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsNullOrEmptyAsync_Empty",
+            "value": 59.576654513676964,
+            "unit": "ns",
+            "range": "± 0.3690432709869962"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.EmptyCheckAsyncBenchmarks.IsNullOrEmptyAsync_NonEmpty",
+            "value": 85.37146800756454,
+            "unit": "ns",
+            "range": "± 0.6749922115704936"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_SyncAction(ItemCount: 1024)",
+            "value": 20838.662628173828,
+            "unit": "ns",
+            "range": "± 40.38174459913777"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_AsyncAction(ItemCount: 1024)",
+            "value": 22183.99310520717,
+            "unit": "ns",
+            "range": "± 49.45702515543342"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_SyncAction(ItemCount: 1024)",
+            "value": 20828.473032633465,
+            "unit": "ns",
+            "range": "± 46.480281807671304"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_AsyncAction(ItemCount: 1024)",
+            "value": 22088.644114176434,
+            "unit": "ns",
+            "range": "± 30.671185287882576"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_SyncAction(ItemCount: 4096)",
+            "value": 85595.98290201822,
+            "unit": "ns",
+            "range": "± 210.6611872061148"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_AsyncAction(ItemCount: 4096)",
+            "value": 88735.89767252604,
+            "unit": "ns",
+            "range": "± 106.19856173346311"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_SyncAction(ItemCount: 4096)",
+            "value": 84121.30517578125,
+            "unit": "ns",
+            "range": "± 55.68157390261454"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_AsyncAction(ItemCount: 4096)",
+            "value": 88943.93634033203,
+            "unit": "ns",
+            "range": "± 116.86220271763011"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_SyncAction(ItemCount: 16384)",
+            "value": 398652.6833496094,
+            "unit": "ns",
+            "range": "± 312.63042710319024"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_AsyncAction(ItemCount: 16384)",
+            "value": 421308.24887695315,
+            "unit": "ns",
+            "range": "± 534.2802834748076"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_SyncAction(ItemCount: 16384)",
+            "value": 402510.29248046875,
+            "unit": "ns",
+            "range": "± 128.9609215072499"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ForEachAsyncBenchmarks.ForEachAsync_AsyncAction(ItemCount: 16384)",
+            "value": 413739.24007161456,
+            "unit": "ns",
+            "range": "± 525.1632940767842"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_NoPredicate_NonEmpty(ItemCount: 1024)",
+            "value": 86.33929907480875,
+            "unit": "ns",
+            "range": "± 0.7225932663534853"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_NoneMatch(ItemCount: 1024)",
+            "value": 20837.542630876815,
+            "unit": "ns",
+            "range": "± 35.5374269663611"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_FirstMatches(ItemCount: 1024)",
+            "value": 91.76468816825322,
+            "unit": "ns",
+            "range": "± 0.224688317787282"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_NoPredicate_NonEmpty(ItemCount: 1024)",
+            "value": 84.3507361014684,
+            "unit": "ns",
+            "range": "± 0.2574792111393785"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_NoneMatch(ItemCount: 1024)",
+            "value": 20956.358459472656,
+            "unit": "ns",
+            "range": "± 97.6192448572864"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_FirstMatches(ItemCount: 1024)",
+            "value": 92.09808460871379,
+            "unit": "ns",
+            "range": "± 0.11231550308634147"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_NoPredicate_NonEmpty(ItemCount: 4096)",
+            "value": 87.48650110684909,
+            "unit": "ns",
+            "range": "± 0.4196022951891067"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_NoneMatch(ItemCount: 4096)",
+            "value": 84007.28228290264,
+            "unit": "ns",
+            "range": "± 109.33128277871367"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_FirstMatches(ItemCount: 4096)",
+            "value": 93.74003680263247,
+            "unit": "ns",
+            "range": "± 0.3962178654585799"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_NoPredicate_NonEmpty(ItemCount: 4096)",
+            "value": 87.33488341172536,
+            "unit": "ns",
+            "range": "± 0.07762897576682996"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_NoneMatch(ItemCount: 4096)",
+            "value": 84003.9551595052,
+            "unit": "ns",
+            "range": "± 178.08288297233565"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_FirstMatches(ItemCount: 4096)",
+            "value": 93.92476449410121,
+            "unit": "ns",
+            "range": "± 0.9468000488042013"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_NoPredicate_NonEmpty(ItemCount: 16384)",
+            "value": 86.33912066902433,
+            "unit": "ns",
+            "range": "± 0.32062795416364837"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_NoneMatch(ItemCount: 16384)",
+            "value": 400412.4826171875,
+            "unit": "ns",
+            "range": "± 626.4381394934495"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_FirstMatches(ItemCount: 16384)",
+            "value": 92.39344683090846,
+            "unit": "ns",
+            "range": "± 0.8259099723439862"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_NoPredicate_NonEmpty(ItemCount: 16384)",
+            "value": 95.0192893743515,
+            "unit": "ns",
+            "range": "± 1.030217071722221"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_NoneMatch(ItemCount: 16384)",
+            "value": 406414.82633463544,
+            "unit": "ns",
+            "range": "± 517.9474153271198"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.NoneAsyncBenchmarks.NoneAsync_Predicate_FirstMatches(ItemCount: 16384)",
+            "value": 93.34451788663864,
+            "unit": "ns",
+            "range": "± 0.6011641576861774"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ScanAsyncBenchmarks.ScanAsync_RunningSum(ItemCount: 1024)",
+            "value": 38394.64651254507,
+            "unit": "ns",
+            "range": "± 66.14464554516802"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ScanAsyncBenchmarks.ScanAsync_RunningSum(ItemCount: 1024)",
+            "value": 38487.05213419596,
+            "unit": "ns",
+            "range": "± 112.72204635874199"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ScanAsyncBenchmarks.ScanAsync_RunningSum(ItemCount: 4096)",
+            "value": 153830.3645301232,
+            "unit": "ns",
+            "range": "± 409.7186847873404"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ScanAsyncBenchmarks.ScanAsync_RunningSum(ItemCount: 4096)",
+            "value": 155484.26944986978,
+            "unit": "ns",
+            "range": "± 369.37385988756085"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ScanAsyncBenchmarks.ScanAsync_RunningSum(ItemCount: 16384)",
+            "value": 608506.5223214285,
+            "unit": "ns",
+            "range": "± 911.0421017264188"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.ScanAsyncBenchmarks.ScanAsync_RunningSum(ItemCount: 16384)",
+            "value": 640984.5887044271,
+            "unit": "ns",
+            "range": "± 959.0624212669985"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 1024, WindowSize: 4)",
+            "value": 55100.43426077707,
+            "unit": "ns",
+            "range": "± 112.53531860431174"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 1024, WindowSize: 4)",
+            "value": 53476.12023489816,
+            "unit": "ns",
+            "range": "± 144.3973870715828"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 1024, WindowSize: 4)",
+            "value": 53489.68359375,
+            "unit": "ns",
+            "range": "± 171.59130058335123"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 1024, WindowSize: 4)",
+            "value": 53547.49574788412,
+            "unit": "ns",
+            "range": "± 137.39843331339753"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 1024, WindowSize: 16)",
+            "value": 56339.081930977954,
+            "unit": "ns",
+            "range": "± 325.48624565757336"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 1024, WindowSize: 16)",
+            "value": 55249.43348185221,
+            "unit": "ns",
+            "range": "± 326.21056386429865"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 1024, WindowSize: 16)",
+            "value": 55785.11294555664,
+            "unit": "ns",
+            "range": "± 144.74238065632952"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 1024, WindowSize: 16)",
+            "value": 58562.02466837565,
+            "unit": "ns",
+            "range": "± 118.92597925074969"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 1024, WindowSize: 64)",
+            "value": 63710.5890625,
+            "unit": "ns",
+            "range": "± 616.7189867089508"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 1024, WindowSize: 64)",
+            "value": 63744.333208356584,
+            "unit": "ns",
+            "range": "± 651.9466804237694"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 1024, WindowSize: 64)",
+            "value": 64576.55440266927,
+            "unit": "ns",
+            "range": "± 432.6847675260476"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 1024, WindowSize: 64)",
+            "value": 66434.62601725261,
+            "unit": "ns",
+            "range": "± 488.48426576357485"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 4096, WindowSize: 4)",
+            "value": 216030.16162109375,
+            "unit": "ns",
+            "range": "± 835.1148315562206"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 4096, WindowSize: 4)",
+            "value": 214476.5405796596,
+            "unit": "ns",
+            "range": "± 1118.8646887353273"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 4096, WindowSize: 4)",
+            "value": 216764.7928059896,
+            "unit": "ns",
+            "range": "± 2107.499783408593"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 4096, WindowSize: 4)",
+            "value": 215890.92655436197,
+            "unit": "ns",
+            "range": "± 362.5108555133811"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 4096, WindowSize: 16)",
+            "value": 222086.3891950335,
+            "unit": "ns",
+            "range": "± 1263.9910510651491"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 4096, WindowSize: 16)",
+            "value": 219467.46134440103,
+            "unit": "ns",
+            "range": "± 1187.9987323294038"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 4096, WindowSize: 16)",
+            "value": 219336.49348958334,
+            "unit": "ns",
+            "range": "± 502.715761752529"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 4096, WindowSize: 16)",
+            "value": 222508.2530924479,
+            "unit": "ns",
+            "range": "± 606.1438645135905"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 4096, WindowSize: 64)",
+            "value": 261216.11520182292,
+            "unit": "ns",
+            "range": "± 1258.2924436786227"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 4096, WindowSize: 64)",
+            "value": 263370.327336238,
+            "unit": "ns",
+            "range": "± 1065.5140105647322"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 4096, WindowSize: 64)",
+            "value": 261289.0390625,
+            "unit": "ns",
+            "range": "± 1021.0416562226648"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 4096, WindowSize: 64)",
+            "value": 268842.72412109375,
+            "unit": "ns",
+            "range": "± 1246.3730836986883"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 16384, WindowSize: 4)",
+            "value": 853479.6005859375,
+            "unit": "ns",
+            "range": "± 2258.8603223123955"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 16384, WindowSize: 4)",
+            "value": 903636.4929547991,
+            "unit": "ns",
+            "range": "± 2641.75061514806"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 16384, WindowSize: 4)",
+            "value": 852942.650390625,
+            "unit": "ns",
+            "range": "± 1345.4143163498454"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 16384, WindowSize: 4)",
+            "value": 892565.3037109375,
+            "unit": "ns",
+            "range": "± 1505.8983327093888"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 16384, WindowSize: 16)",
+            "value": 898604.5646623884,
+            "unit": "ns",
+            "range": "± 4890.713981084796"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 16384, WindowSize: 16)",
+            "value": 895168.0700334822,
+            "unit": "ns",
+            "range": "± 5107.830220212857"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 16384, WindowSize: 16)",
+            "value": 903129.0677083334,
+            "unit": "ns",
+            "range": "± 10980.510222012757"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 16384, WindowSize: 16)",
+            "value": 896331.5787760416,
+            "unit": "ns",
+            "range": "± 2872.9206634826373"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 16384, WindowSize: 64)",
+            "value": 1090050.57578125,
+            "unit": "ns",
+            "range": "± 13100.984088493273"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 16384, WindowSize: 64)",
+            "value": 1061392.4349888393,
+            "unit": "ns",
+            "range": "± 9913.691134461404"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsync(ItemCount: 16384, WindowSize: 64)",
+            "value": 1091720.7955729167,
+            "unit": "ns",
+            "range": "± 19787.459133103228"
+          },
+          {
+            "name": "Wolfgang.Extensions.IAsyncEnumerable.Benchmarks.SlidingWindowAsyncBenchmarks.SlidingWindowAsyncWithInitialCapacity(ItemCount: 16384, WindowSize: 64)",
+            "value": 1036074.8170572916,
+            "unit": "ns",
+            "range": "± 2970.9955310347086"
           }
         ]
       }
