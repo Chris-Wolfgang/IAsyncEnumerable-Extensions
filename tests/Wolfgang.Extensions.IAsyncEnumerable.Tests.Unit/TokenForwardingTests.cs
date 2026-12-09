@@ -85,7 +85,7 @@ public sealed class TokenForwardingTests
     [Fact]
     public async Task IsEmptyAsync_passes_token_to_GetAsyncEnumerator()
     {
-        await AssertForwardsTokenAsync(static (source, token) => source.IsEmptyAsync(token));
+        await AssertForwardsTokenAsync(static async (source, token) => Assert.False(await source.IsEmptyAsync(token)));
     }
 
 
@@ -93,7 +93,7 @@ public sealed class TokenForwardingTests
     [Fact]
     public async Task IsNullOrEmptyAsync_passes_token_to_GetAsyncEnumerator()
     {
-        await AssertForwardsTokenAsync(static (source, token) => source.IsNullOrEmptyAsync(token));
+        await AssertForwardsTokenAsync(static async (source, token) => Assert.False(await source.IsNullOrEmptyAsync(token)));
     }
 
 
@@ -101,7 +101,7 @@ public sealed class TokenForwardingTests
     [Fact]
     public async Task NoneAsync_passes_token_to_GetAsyncEnumerator()
     {
-        await AssertForwardsTokenAsync(static (source, token) => source.NoneAsync(token));
+        await AssertForwardsTokenAsync(static async (source, token) => Assert.False(await source.NoneAsync(token)));
     }
 
 
@@ -109,7 +109,7 @@ public sealed class TokenForwardingTests
     [Fact]
     public async Task NoneAsync_predicate_passes_token_to_GetAsyncEnumerator()
     {
-        await AssertForwardsTokenAsync(static (source, token) => source.NoneAsync(static _ => false, token));
+        await AssertForwardsTokenAsync(static async (source, token) => Assert.True(await source.NoneAsync(static _ => false, token)));
     }
 
 
