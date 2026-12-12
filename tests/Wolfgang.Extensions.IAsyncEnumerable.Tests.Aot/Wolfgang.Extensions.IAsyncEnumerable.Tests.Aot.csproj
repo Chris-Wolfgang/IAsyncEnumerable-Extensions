@@ -39,7 +39,7 @@
 		<!-- The AOT (source-generated) edition of xUnit.net v3: discovery, theory data and attribute
 		     configuration are resolved at build time, so no reflection is needed at run time. The plain
 		     `xunit.v3` package is reflection-based and cannot run under Native AOT. -->
-		<PackageReference Include="xunit.v3.aot" Version="4.0.3" />
+		<PackageReference Include="xunit.v3.aot" Version="4.0.4" />
 	</ItemGroup>
 
 	<ItemGroup>
