@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797142548751,
+  "lastUpdate": 1797747280188,
   "repoUrl": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions",
   "entries": {
     "Mutation score": [
@@ -289,6 +289,38 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/commit/b69178d6641d1c1eda70d03e07dbde931fa486ab"
         },
         "date": 1797142542179,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Legacy.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IAsyncEnumerable.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "c31bbb04b6ed7cdcb6806ca31ad57546a9c7555f",
+          "message": "docs(review): add the review flow map (#852)\n\nAreas, invariants and end-to-end flows that the thorough code review uses for this repository.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T03:50:57Z",
+          "url": "https://github.com/Chris-Wolfgang/IAsyncEnumerable-Extensions/commit/c31bbb04b6ed7cdcb6806ca31ad57546a9c7555f"
+        },
+        "date": 1797747266957,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
